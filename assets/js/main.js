@@ -102,7 +102,6 @@
       toggle.innerHTML = paused ? "▶" : "❚❚"; toggle.setAttribute("aria-label", paused ? "Phát" : "Tạm dừng");
       if (paused) { clearInterval(timer); } else { show(i); play(); }
     });
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) toggle.click();
   }
 
   /* ---------- Projects ---------- */
