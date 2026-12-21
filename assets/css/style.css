@@ -240,9 +240,10 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
 .client b { display: block; font-size: 1.25rem; color: var(--navy); letter-spacing: .02em; }
 .client span { font-size: .85rem; color: var(--muted); }
 .ticker { overflow: hidden; background: var(--blue); color: #fff; padding: 18px 0; white-space: nowrap; }
-.ticker div { display: inline-block; animation: marquee 90s linear infinite; font-weight: 800; letter-spacing: .14em; font-size: .95rem; }
+.ticker div { display: inline-block; animation: marquee 150s linear infinite; font-weight: 800; letter-spacing: .14em; font-size: .95rem; }
 .ticker i { font-style: normal; color: var(--amber); margin: 0 26px; }
-@keyframes marquee { to { transform: translateX(-50%); } }
+/* chạy từ trái sang phải, chậm để đọc được chữ */
+@keyframes marquee { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
 /* ---------- Cards / misc ---------- */
 .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
