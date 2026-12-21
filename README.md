@@ -43,4 +43,4 @@ Khi lên server riêng có thể nối form vào PHP/Node hoặc dịch vụ nh�
 - Các hạng mục dầu khí và cung cấp thiết bị (bọc mối nối ống, Fuel Gas, Cửu Long, máy nén khí, xung áp, PD/DGA, trang cụ trung thế, RMU) lấy từ thư mục ảnh "hình ảnh web mega ec": cần xác nhận là kinh nghiệm của MEGA EC, bổ sung chủ đầu tư, năm.
 - Dự án Chợ Lớn, SCADA Công Nghệ Cao, GIS Bình Phú đang dùng ảnh minh họa từ hồ sơ năng lực, nên thay bằng ảnh đúng công trình.
 - Vị trí tuyển dụng là nội dung mẫu.
-- Bản tiếng Anh (`/en/`) chưa làm.
+- Bản tiếng Anh nằm trong thư mục `en/` (cùng tên tệp). Sửa nội dung trang nào thì sửa cả bản tiếng Việt và bản `en/`. Bản dịch dự án ở cuối `assets/js/data.js`.

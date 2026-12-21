@@ -1,41 +1,73 @@
-/* MEGA EC — site script (no dependencies) */
+/* MEGA EC — site script (no dependencies). Song ngữ: trang tiếng Anh nằm trong thư mục /en/ */
 (function () {
   "use strict";
-  var IMG = "assets/img/";
+  var EN = (document.documentElement.lang || "vi").indexOf("en") === 0;
+  var BASE = EN ? "../" : "";
+  var IMG = BASE + "assets/img/";
   var CONTACT = {
     phone: "+84 28 3636 2821", tel: "+842836362821", email: "info@megaec.com.vn",
-    address: "LK3-2, Đường N1-2, KDC Saigon Mystery Villas, Phường Bình Trưng, TP. Hồ Chí Minh"
+    address: EN
+      ? "LK3-2, N1-2 Street, Saigon Mystery Villas, Binh Trung Ward, Ho Chi Minh City, Vietnam"
+      : "LK3-2, Đường N1-2, KDC Saigon Mystery Villas, Phường Bình Trưng, TP. Hồ Chí Minh"
   };
-  var NAV = [
-    ["index.html", "Trang chủ"], ["gioi-thieu.html", "Giới thiệu"], ["dich-vu.html", "Dịch vụ"],
-    ["du-an.html", "Dự án"], ["ho-so-nang-luc.html", "Hồ sơ năng lực"], ["tuyen-dung.html", "Tuyển dụng"], ["lien-he.html", "Liên hệ"]
-  ];
+  var T = EN ? {
+    nav: ["Home", "About", "Services", "Projects", "Company profile", "Careers", "Contact"],
+    home: "MEGA EC – Home", menu: "Main menu", openMenu: "Open menu", quote: "Request a quote",
+    company: "MEGA EC CO., LTD.", tagline: "Construction & installation · Maintenance & repair · Equipment supply for the power and oil & gas industries.",
+    tax: "Tax code", explore: "Explore", fields: "What we do", contact: "Contact",
+    svc: ["Construction & installation", "Maintenance & repair", "Equipment trading", "Engineering solutions"],
+    big: "MEGA EC · REPUTABLE · PROFESSIONAL · DEDICATED", rights: "MEGA EC Co., Ltd. All rights reserved.", motto: "Reputable – Professional – Dedicated",
+    scene: "SCENE", play: "Play", pause: "Pause",
+    view: "View project", featured: "Featured", details: "View project details", all: "All",
+    none: "No projects match these filters.", showing: function (a, b) { return "Showing " + a + " of " + b + " projects"; },
+    close: "Close", eyebrow: "PROJECT", loc: "Location", client: "Client", year: "Year", field: "Field",
+    overview: "Project overview", result: "Results", scope: "Scope of work", photos: "SITE PHOTOS", similar: "Discuss a similar project"
+  } : {
+    nav: ["Trang chủ", "Giới thiệu", "Dịch vụ", "Dự án", "Hồ sơ năng lực", "Tuyển dụng", "Liên hệ"],
+    home: "MEGA EC – Trang chủ", menu: "Menu chính", openMenu: "Mở menu", quote: "Yêu cầu báo giá",
+    company: "CÔNG TY TNHH MEGA EC", tagline: "Thi công lắp đặt · Bảo dưỡng sửa chữa · Cung cấp thiết bị cho ngành điện lực và dầu khí.",
+    tax: "MST", explore: "Khám phá", fields: "Lĩnh vực", contact: "Liên hệ",
+    svc: ["Thi công lắp đặt", "Bảo dưỡng sửa chữa", "Thương mại thiết bị", "Giải pháp kỹ thuật"],
+    big: "MEGA EC · UY TÍN · CHUYÊN NGHIỆP · TẬN TÂM", rights: "Công ty TNHH MEGA EC. Bảo lưu mọi quyền.", motto: "Uy tín – Chuyên nghiệp – Tận tâm",
+    scene: "CẢNH", play: "Phát", pause: "Tạm dừng",
+    view: "Xem dự án", featured: "Nổi bật", details: "Xem chi tiết dự án", all: "Tất cả",
+    none: "Chưa có dự án phù hợp bộ lọc.", showing: function (a, b) { return "Đang hiển thị " + a + " / " + b + " dự án và hạng mục"; },
+    close: "Đóng", eyebrow: "DỰ ÁN TIÊU BIỂU", loc: "Địa điểm", client: "Chủ đầu tư", year: "Năm", field: "Lĩnh vực",
+    overview: "Tổng quan dự án", result: "Kết quả đạt được", scope: "Phạm vi công việc", photos: "HÌNH ẢNH THỰC TẾ", similar: "Trao đổi về dự án tương tự"
+  };
+  var PAGES = ["index.html", "gioi-thieu.html", "dich-vu.html", "du-an.html", "ho-so-nang-luc.html", "tuyen-dung.html", "lien-he.html"];
+  var NAV = PAGES.map(function (p, k) { return [p, T.nav[k]]; });
   var page = (location.pathname.split("/").pop() || "index.html");
   if (page.indexOf(".") === -1) page = "index.html";
+  var other = (EN ? "../" : "en/") + page;
 
   /* ---------- Header & footer ---------- */
   var header = document.querySelector("div[data-header]");
   if (header) {
     header.outerHTML =
       '<header class="site-header' + (header.dataset.header === "light" ? " light" : "") + '" id="siteHeader"><div class="wrap bar">' +
-      '<a class="brand" href="index.html" aria-label="MEGA EC – Trang chủ"><span class="mark"><img src="assets/logo-mark.png" alt=""></span><span><b>MEGA EC</b><small>ENGINEERING · CONSTRUCTION</small></span></a>' +
-      '<nav class="nav" id="mainNav" aria-label="Menu chính">' +
+      '<a class="brand" href="index.html" aria-label="' + T.home + '"><span class="mark"><img src="' + BASE + 'assets/logo-mark.png" alt=""></span><span><b>MEGA EC</b><small>ENGINEERING · CONSTRUCTION</small></span></a>' +
+      '<nav class="nav" id="mainNav" aria-label="' + T.menu + '">' +
       NAV.map(function (n) { return '<a href="' + n[0] + '"' + (n[0] === page ? ' class="active" aria-current="page"' : "") + ">" + n[1] + "</a>"; }).join("") +
       "</nav>" +
-      '<a class="header-cta" href="lien-he.html">Yêu cầu báo giá <span class="arrow">→</span></a>' +
-      '<button class="menu-btn" aria-label="Mở menu" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>' +
+      '<div class="lang" aria-label="Ngôn ngữ / Language">' +
+      (EN ? '<a href="' + other + '" lang="vi" hreflang="vi">VI</a><b aria-current="true">EN</b>' : '<b aria-current="true">VI</b><a href="' + other + '" lang="en" hreflang="en">EN</a>') +
+      "</div>" +
+      '<a class="header-cta" href="lien-he.html">' + T.quote + ' <span class="arrow">→</span></a>' +
+      '<button class="menu-btn" aria-label="' + T.openMenu + '" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>' +
       "</div></header>";
   }
   var footer = document.querySelector("[data-footer]");
   if (footer) {
+    var anchors = ["thi-cong", "bao-duong", "thuong-mai", "giai-phap"];
     footer.outerHTML =
       '<footer class="site-footer"><div class="wrap"><div class="f-grid">' +
-      '<div class="f-brand"><div class="mark"><img src="assets/logo-mark.png" alt="MEGA EC"></div><p><b style="color:#fff">CÔNG TY TNHH MEGA EC</b><br>Thi công lắp đặt · Bảo dưỡng sửa chữa · Cung cấp thiết bị cho ngành điện lực và dầu khí.</p><p style="font-size:.85rem">MST: 0304600231</p></div>' +
-      '<div><h4>Khám phá</h4><ul>' + NAV.slice(1).map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + "</a></li>"; }).join("") + "</ul></div>" +
-      '<div><h4>Lĩnh vực</h4><ul><li><a href="dich-vu.html#thi-cong">Thi công lắp đặt</a></li><li><a href="dich-vu.html#bao-duong">Bảo dưỡng sửa chữa</a></li><li><a href="dich-vu.html#thuong-mai">Thương mại thiết bị</a></li><li><a href="dich-vu.html#giai-phap">Giải pháp kỹ thuật</a></li></ul></div>' +
-      '<div><h4>Liên hệ</h4><ul><li>' + CONTACT.address + '</li><li><a href="tel:' + CONTACT.tel + '">' + CONTACT.phone + '</a></li><li><a href="mailto:' + CONTACT.email + '">' + CONTACT.email + "</a></li></ul></div>" +
-      '</div><div class="f-big" aria-hidden="true">MEGA EC · UY TÍN · CHUYÊN NGHIỆP · TẬN TÂM</div>' +
-      '<div class="f-bottom"><span>© ' + new Date().getFullYear() + " Công ty TNHH MEGA EC. Bảo lưu mọi quyền.</span><span>Uy tín – Chuyên nghiệp – Tận tâm</span></div></div></footer>";
+      '<div class="f-brand"><div class="mark"><img src="' + BASE + 'assets/logo-mark.png" alt="MEGA EC"></div><p><b style="color:#fff">' + T.company + "</b><br>" + T.tagline + '</p><p style="font-size:.85rem">' + T.tax + ": 0304600231</p></div>" +
+      "<div><h4>" + T.explore + "</h4><ul>" + NAV.slice(1).map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + "</a></li>"; }).join("") + "</ul></div>" +
+      "<div><h4>" + T.fields + "</h4><ul>" + anchors.map(function (a, k) { return '<li><a href="dich-vu.html#' + a + '">' + T.svc[k] + "</a></li>"; }).join("") + "</ul></div>" +
+      "<div><h4>" + T.contact + "</h4><ul><li>" + CONTACT.address + '</li><li><a href="tel:' + CONTACT.tel + '">' + CONTACT.phone + '</a></li><li><a href="mailto:' + CONTACT.email + '">' + CONTACT.email + "</a></li></ul></div>" +
+      '</div><div class="f-big" aria-hidden="true">' + T.big + "</div>" +
+      '<div class="f-bottom"><span>© ' + new Date().getFullYear() + " " + T.rights + "</span><span>" + T.motto + "</span></div></div></footer>";
   }
 
   var hdr = document.getElementById("siteHeader");
@@ -85,8 +117,8 @@
         t.classList.remove("on"); t.classList.toggle("done", k < i);
         if (k === i) { void t.offsetWidth; t.classList.add("on"); }
       });
-      var img = shots[i].querySelector("img"); void img.offsetWidth;
-      cap.innerHTML = "<small>CẢNH " + String(i + 1).padStart(2, "0") + " / " + String(shots.length).padStart(2, "0") + "</small><strong>" + shots[i].dataset.caption + "</strong>";
+      var im = shots[i].querySelector("img"); void im.offsetWidth;
+      cap.innerHTML = "<small>" + T.scene + " " + String(i + 1).padStart(2, "0") + " / " + String(shots.length).padStart(2, "0") + "</small><strong>" + shots[i].dataset.caption + "</strong>";
       elapsed = i * dur; started = Date.now();
     }
     function next() { show(i + 1); }
@@ -99,28 +131,34 @@
     }, 250);
     toggle.addEventListener("click", function () {
       paused = !paused; hero.classList.toggle("paused", paused);
-      toggle.innerHTML = paused ? "▶" : "❚❚"; toggle.setAttribute("aria-label", paused ? "Phát" : "Tạm dừng");
+      toggle.innerHTML = paused ? "▶" : "❚❚"; toggle.setAttribute("aria-label", paused ? T.play : T.pause);
       if (paused) { clearInterval(timer); } else { show(i); play(); }
     });
   }
 
   /* ---------- Projects ---------- */
-  var P = window.MEGA_PROJECTS || [], L = window.MEGA_LABELS || { field: {}, type: {} };
+  var L0 = window.MEGA_LABELS || { field: {}, type: {} };
+  var L = EN && L0.en ? L0.en : L0;
+  var P = (window.MEGA_PROJECTS || []).map(function (p) {
+    if (!EN || !p.en) return p;
+    var q = {}; Object.keys(p).forEach(function (k) { q[k] = p[k]; });
+    Object.keys(p.en).forEach(function (k) { q[k] = p.en[k]; });
+    return q;
+  });
   function img(name) { return IMG + name + ".webp"; }
   function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function card(p) {
-    return '<button class="proj reveal" data-id="' + p.id + '" aria-label="Xem dự án ' + esc(p.title) + '">' +
+    return '<button class="proj reveal" data-id="' + p.id + '" aria-label="' + T.view + ": " + esc(p.title) + '">' +
       '<div class="ph"><img src="' + img(p.images[0]) + '" alt="' + esc(p.title) + '" loading="lazy">' +
-      '<div class="tag">' + (p.featured ? '<span class="hot">Nổi bật</span>' : "") + "<span>" + L.field[p.field] + "</span></div></div>" +
+      '<div class="tag">' + (p.featured ? '<span class="hot">' + T.featured + "</span>" : "") + "<span>" + L.field[p.field] + "</span></div></div>" +
       '<div class="body"><div class="meta">' + (p.location ? "<span>📍 " + esc(p.location) + "</span>" : "") + (p.year ? "<span>🗓 " + esc(p.year) + "</span>" : "") + "</div>" +
-      "<h3>" + esc(p.title) + '</h3><span class="meta">' + L.type[p.type] + '</span><span class="go">Xem chi tiết dự án <span class="arrow">→</span></span></div></button>';
+      "<h3>" + esc(p.title) + '</h3><span class="meta">' + L.type[p.type] + '</span><span class="go">' + T.details + ' <span class="arrow">→</span></span></div></button>';
   }
   var featuredEl = document.querySelector("[data-featured]");
   if (featuredEl) {
     featuredEl.innerHTML = P.filter(function (p) { return p.featured; }).slice(0, 6).map(card).join("");
   }
-  var countEls = document.querySelectorAll("[data-project-count]");
-  countEls.forEach(function (e) { e.textContent = P.length; });
+  document.querySelectorAll("[data-project-count]").forEach(function (e) { e.textContent = P.length; });
 
   var grid = document.querySelector("[data-projects]");
   if (grid) {
@@ -128,32 +166,32 @@
     var params = new URLSearchParams(location.search);
     if (params.get("linh-vuc")) state.field = params.get("linh-vuc");
     if (params.get("loai")) state.type = params.get("loai");
-    function chips(key, labels) {
+    var chips = function (key, labels) {
       var el = document.querySelector('[data-filter="' + key + '"]');
-      var all = [["all", "Tất cả"]].concat(Object.keys(labels).map(function (k) { return [k, labels[k]]; }));
+      var all = [["all", T.all]].concat(Object.keys(labels).map(function (k) { return [k, labels[k]]; }));
       el.innerHTML = el.innerHTML + all.map(function (o) { return '<button class="chip" data-v="' + o[0] + '">' + o[1] + "</button>"; }).join("");
       el.addEventListener("click", function (e) {
         var b = e.target.closest(".chip"); if (!b) return;
         state[key] = b.dataset.v; render();
       });
-    }
-    chips("field", L.field); chips("type", L.type);
-    function render() {
+    };
+    var render = function () {
       document.querySelectorAll("[data-filter]").forEach(function (g) {
         g.querySelectorAll(".chip").forEach(function (c) { c.classList.toggle("on", c.dataset.v === state[g.dataset.filter]); });
       });
       var list = P.filter(function (p) { return (state.field === "all" || p.field === state.field) && (state.type === "all" || p.type === state.type); });
-      grid.innerHTML = list.length ? list.map(card).join("") : '<p class="empty">Chưa có dự án phù hợp bộ lọc.</p>';
-      document.querySelector("[data-count]").textContent = "Đang hiển thị " + list.length + " / " + P.length + " dự án và hạng mục";
+      grid.innerHTML = list.length ? list.map(card).join("") : '<p class="empty">' + T.none + "</p>";
+      document.querySelector("[data-count]").textContent = T.showing(list.length, P.length);
       observeReveal(grid);
-    }
+    };
+    chips("field", L.field); chips("type", L.type);
     render();
   }
 
   /* modal */
   var modal = document.createElement("div");
   modal.className = "modal"; modal.setAttribute("role", "dialog"); modal.setAttribute("aria-modal", "true");
-  modal.innerHTML = '<div class="scrim" data-close></div><div class="sheet"><button class="close" data-close aria-label="Đóng">×</button><div class="m-content"></div></div>';
+  modal.innerHTML = '<div class="scrim" data-close></div><div class="sheet"><button class="close" data-close aria-label="' + T.close + '">×</button><div class="m-content"></div></div>';
   document.body.appendChild(modal);
   var lb = document.createElement("div"); lb.className = "lightbox"; lb.innerHTML = "<img alt=''>"; document.body.appendChild(lb);
   lb.addEventListener("click", function () { lb.classList.remove("open"); });
@@ -161,17 +199,17 @@
   function openProject(id) {
     var p = P.filter(function (x) { return x.id === id; })[0]; if (!p) return;
     var side = p.images.slice(1, 3);
-    var facts = [["Địa điểm", p.location], ["Chủ đầu tư", p.client], ["Năm", p.year], ["Lĩnh vực", L.field[p.field] + " · " + L.type[p.type]]]
+    var facts = [[T.loc, p.location], [T.client, p.client], [T.year, p.year], [T.field, L.field[p.field] + " · " + L.type[p.type]]]
       .filter(function (f) { return f[1]; });
     modal.querySelector(".m-content").innerHTML =
       '<div class="m-gallery"><img class="main" src="' + img(p.images[0]) + '" alt="' + esc(p.title) + '">' +
       (side.length ? '<div class="side">' + side.map(function (s) { return '<img src="' + img(s) + '" alt="" loading="lazy">'; }).join("") + "</div>" : "") + "</div>" +
-      '<div class="m-body"><span class="eyebrow">DỰ ÁN TIÊU BIỂU</span><h2 id="mTitle">' + esc(p.title) + "</h2>" +
+      '<div class="m-body"><span class="eyebrow">' + T.eyebrow + '</span><h2 id="mTitle">' + esc(p.title) + "</h2>" +
       '<div class="m-facts">' + facts.map(function (f) { return "<div><small>" + f[0] + "</small><b>" + esc(f[1]) + "</b></div>"; }).join("") + "</div>" +
-      '<div class="m-cols"><div><h4>Tổng quan dự án</h4><p>' + esc(p.overview) + "</p>" + (p.result ? "<h4>Kết quả đạt được</h4><p>" + esc(p.result) + "</p>" : "") + "</div>" +
-      "<div><h4>Phạm vi công việc</h4><ul>" + p.scope.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul></div></div>" +
-      (p.images.length > 3 ? '<h4 style="margin-top:30px;font-size:.8rem;letter-spacing:.16em;color:var(--blue)">HÌNH ẢNH THỰC TẾ</h4><div class="m-gallery" style="grid-template-columns:repeat(3,1fr);padding:0">' + p.images.slice(3).map(function (s) { return '<img src="' + img(s) + '" alt="" loading="lazy" style="aspect-ratio:4/3">'; }).join("") + "</div>" : "") +
-      '<p style="margin-top:34px"><a class="btn btn-primary" href="lien-he.html">Trao đổi về dự án tương tự <span class="arrow">→</span></a></p></div>';
+      '<div class="m-cols"><div><h4>' + T.overview + "</h4><p>" + esc(p.overview) + "</p>" + (p.result ? "<h4>" + T.result + "</h4><p>" + esc(p.result) + "</p>" : "") + "</div>" +
+      "<div><h4>" + T.scope + "</h4><ul>" + p.scope.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul></div></div>" +
+      (p.images.length > 3 ? '<h4 style="margin-top:30px;font-size:.8rem;letter-spacing:.16em;color:var(--blue)">' + T.photos + '</h4><div class="m-gallery" style="grid-template-columns:repeat(3,1fr);padding:0">' + p.images.slice(3).map(function (s) { return '<img src="' + img(s) + '" alt="" loading="lazy" style="aspect-ratio:4/3">'; }).join("") + "</div>" : "") +
+      '<p style="margin-top:34px"><a class="btn btn-primary" href="lien-he.html">' + T.similar + ' <span class="arrow">→</span></a></p></div>';
     modal.setAttribute("aria-labelledby", "mTitle");
     lastFocus = document.activeElement;
     modal.classList.add("open"); document.body.style.overflow = "hidden";
@@ -203,8 +241,7 @@
       e.preventDefault();
       var data = new FormData(f), lines = [];
       data.forEach(function (v, k) { lines.push(k + ": " + v); });
-      var subject = f.dataset.mailto;
-      window.location.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(lines.join("\n"));
+      window.location.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(f.dataset.mailto) + "&body=" + encodeURIComponent(lines.join("\n"));
       var ok = f.querySelector(".form-ok"); if (ok) ok.classList.add("show");
     });
   });

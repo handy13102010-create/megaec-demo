@@ -192,3 +192,108 @@ window.MEGA_LABELS = {
   field: { dien: "Điện lực", daukhi: "Dầu khí" },
   type: { "thi-cong": "Thi công lắp đặt", "bao-tri": "Bảo dưỡng sửa chữa", "thuong-mai": "Cung cấp thiết bị" }
 };
+
+/* =========================================================
+   English translation — tiếng Anh cho từng dự án (theo id).
+   ========================================================= */
+window.MEGA_LABELS.en = {
+  field: { dien: "Power", daukhi: "Oil & gas" },
+  type: { "thi-cong": "Construction & installation", "bao-tri": "Maintenance & repair", "thuong-mai": "Equipment supply" }
+};
+(function (EN) {
+  (window.MEGA_PROJECTS || []).forEach(function (p) { if (EN[p.id]) p.en = EN[p.id]; });
+})({
+  "tba-110kv-hoa-xa": {
+    title: "Renovation of Hoa Xa 110kV Substation", location: "Ho Chi Minh City", client: "Ho Chi Minh City Power Corporation (EVNHCMC)",
+    overview: "Renovation of the Hoa Xa 110kV substation in a dense urban area, carried out while keeping power supply to the area safe.",
+    scope: ["M&E installation for the substation", "Installation of primary and secondary equipment", "Testing, commissioning and handover support"],
+    result: "Accepted and handed over for operation in 2025."
+  },
+  "tba-220kv-vinh-loc": {
+    title: "Vinh Loc (Ba Queo) 220kV Substation", location: "Ho Chi Minh City", client: "Ho Chi Minh City Power Corporation (EVNHCMC)",
+    overview: "Equipment supply and installation of auxiliary systems for the Vinh Loc 220kV substation.",
+    scope: ["Equipment supply", "Earthing and lightning protection", "Lighting and HVAC", "Fire protection and CCTV"],
+    result: "Phase 1 completed in 2025, phase 2 in 2026."
+  },
+  "tba-110kv-con-dao": {
+    title: "110/22kV Substation on Con Dao side and 110kV bay at Vinh Chau 220kV Substation", location: "Con Dao – Vinh Chau", client: "Power Project Management Board 3 (EVNPMB3)",
+    overview: "Civil works and equipment installation for the 110/22kV substation on the Con Dao side, part of the project bringing national grid power to the island district.",
+    scope: ["Substation civil works", "Equipment installation, including 110kV GIS", "110kV bay at Vinh Chau 220kV substation"],
+    result: "Completed in 2025."
+  },
+  "tba-110kv-tan-phu-trung": {
+    title: "Second Transformer – Tan Phu Trung 110kV Substation", location: "Ho Chi Minh City", client: "Ho Chi Minh City Power Corporation (EVNHCMC)",
+    overview: "Installation of a second power transformer to raise the capacity of the Tan Phu Trung 110kV substation and meet growing demand.",
+    scope: ["Foundation works and transformer installation", "Bay equipment installation", "Connection, testing and commissioning"]
+  },
+  "xuat-tuyen-110kv-duong-kinh": {
+    title: "110kV Outgoing Lines from Duong Kinh 220kV Substation", location: "Hai Phong",
+    overview: "Construction of 110kV outgoing lines from the Duong Kinh 220kV substation, strengthening the Hai Phong grid.",
+    scope: ["Foundation and tower works", "110kV line installation", "Connection and commissioning"]
+  },
+  "tba-110kv-cho-lon": {
+    title: "Renovation of Cho Lon 110kV Substation", location: "Ho Chi Minh City",
+    overview: "Renovation and upgrade of the Cho Lon 110kV substation to improve supply reliability.",
+    scope: ["Removal and replacement of old equipment", "New equipment installation", "Testing and commissioning"]
+  },
+  "scada-tba-220kv-cong-nghe-cao": {
+    title: "SCADA, Control and Protection Upgrade – Cong Nghe Cao 220kV Substation", location: "Ho Chi Minh City",
+    overview: "Upgrade of the SCADA, control and protection systems of the Cong Nghe Cao 220kV substation.",
+    scope: ["Control and protection panel installation", "SCADA connection", "Testing and trial run"]
+  },
+  "gis-110kv-tan-binh-2": {
+    title: "110kV GIS Maintenance – Tan Binh 2 110kV Substation", location: "Ho Chi Minh City", client: "Ho Chi Minh City High Voltage Grid Company",
+    overview: "Maintenance and repair of 110kV gas-insulated switchgear (GIS) to keep the substation running safely and continuously.",
+    scope: ["Inspection and maintenance of 110kV GIS", "Repair and replacement of parts", "Post-maintenance testing"]
+  },
+  "gis-110kv-tan-son-nhat": {
+    title: "110kV GIS Maintenance – Tan Son Nhat 110kV Substation", location: "Ho Chi Minh City",
+    overview: "Maintenance and repair of 110kV GIS at the Tan Son Nhat 110kV substation.",
+    scope: ["Inspection and maintenance of 110kV GIS", "Repair and replacement of parts"]
+  },
+  "gis-110kv-binh-phu": {
+    title: "110kV GIS Maintenance – Binh Phu 110kV Substation", location: "Ho Chi Minh City",
+    overview: "Maintenance and repair of 110kV GIS at the Binh Phu 110kV substation.",
+    scope: ["Inspection and maintenance of 110kV GIS", "Repair and replacement of parts"]
+  },
+  "boc-moi-noi-ong-khi": {
+    title: "Field Joint Coating for Gas Pipelines",
+    overview: "Anti-corrosion coating of welded field joints on gas pipelines.",
+    scope: ["Joint surface preparation", "Anti-corrosion joint coating", "Coating quality inspection"]
+  },
+  "he-thong-khi-nhien-lieu": {
+    title: "Fuel Gas System",
+    overview: "Construction and installation of a fuel gas supply system.",
+    scope: ["Piping and equipment installation", "Pressure testing and trial run"]
+  },
+  "ong-cap-bu-khi-cuu-long": {
+    title: "Cuu Long Make-up Gas Pipeline",
+    overview: "Construction of a make-up gas pipeline and valve station.",
+    scope: ["Pipe and valve installation", "Pressure testing and acceptance"]
+  },
+  "bao-tri-may-nen-khi": {
+    title: "Reciprocating Gas Compressor Maintenance",
+    overview: "Maintenance and overhaul of reciprocating compressors.",
+    scope: ["Dismantling, inspection and part replacement", "Reassembly, alignment and trial run"]
+  },
+  "he-thong-thu-nghiem-xung-ap": {
+    title: "Impulse Voltage Test System – Supply, Installation and Training",
+    overview: "Turnkey supply of a high-voltage impulse test system: equipment, installation and operator training.",
+    scope: ["Equipment supply", "Installation and calibration", "Operator training"]
+  },
+  "chan-doan-may-bien-ap-online": {
+    title: "Online Transformer Monitoring and Diagnostics (PD / DGA)",
+    overview: "Supply and installation of online partial discharge (PD) and dissolved gas analysis (DGA) monitoring for power transformers.",
+    scope: ["Online monitoring equipment supply", "Installation and configuration", "Training for operators"]
+  },
+  "trang-cu-an-toan-trung-the": {
+    title: "Automatic Medium-Voltage Safety Tools",
+    overview: "Supply of automatic medium-voltage operating safety equipment, with user guidance.",
+    scope: ["Equipment supply", "Operating guidance"]
+  },
+  "tu-rmu-24kv": {
+    title: "Supply of 24kV RMU Switchgear",
+    overview: "Supply of 24kV ring main units (RMU) for distribution networks.",
+    scope: ["Equipment supply", "Installation and acceptance support"]
+  }
+});
