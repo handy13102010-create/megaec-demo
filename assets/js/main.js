@@ -11,7 +11,7 @@
       : "LK3-2, Đường N1-2, KDC Saigon Mystery Villas, Phường Bình Trưng, TP. Hồ Chí Minh"
   };
   var T = EN ? {
-    nav: ["Home", "About", "Services", "Projects", "Company profile", "Careers", "Contact"],
+    nav: ["About", "Services", "Projects", "News", "Company profile", "Careers", "Contact"], privacy: "Privacy policy",
     home: "MEGA EC – Home", menu: "Main menu", openMenu: "Open menu", quote: "Request a quote",
     company: "MEGA EC CO., LTD.", tagline: "Construction & installation · Maintenance & repair · Equipment supply for the power and oil & gas industries.",
     tax: "Tax code", explore: "Explore", fields: "What we do", contact: "Contact",
@@ -23,7 +23,7 @@
     close: "Close", eyebrow: "PROJECT", loc: "Location", client: "Client", year: "Year", field: "Field",
     overview: "Project overview", result: "Results", scope: "Scope of work", photos: "SITE PHOTOS", similar: "Discuss a similar project"
   } : {
-    nav: ["Trang chủ", "Giới thiệu", "Dịch vụ", "Dự án", "Hồ sơ năng lực", "Tuyển dụng", "Liên hệ"],
+    nav: ["Giới thiệu", "Dịch vụ", "Dự án", "Tin tức", "Hồ sơ năng lực", "Tuyển dụng", "Liên hệ"], privacy: "Chính sách bảo mật",
     home: "MEGA EC – Trang chủ", menu: "Menu chính", openMenu: "Mở menu", quote: "Yêu cầu báo giá",
     company: "CÔNG TY TNHH MEGA EC", tagline: "Thi công lắp đặt · Bảo dưỡng sửa chữa · Cung cấp thiết bị cho ngành điện lực và dầu khí.",
     tax: "MST", explore: "Khám phá", fields: "Lĩnh vực", contact: "Liên hệ",
@@ -35,7 +35,7 @@
     close: "Đóng", eyebrow: "DỰ ÁN TIÊU BIỂU", loc: "Địa điểm", client: "Chủ đầu tư", year: "Năm", field: "Lĩnh vực",
     overview: "Tổng quan dự án", result: "Kết quả đạt được", scope: "Phạm vi công việc", photos: "HÌNH ẢNH THỰC TẾ", similar: "Trao đổi về dự án tương tự"
   };
-  var PAGES = ["index.html", "gioi-thieu.html", "dich-vu.html", "du-an.html", "ho-so-nang-luc.html", "tuyen-dung.html", "lien-he.html"];
+  var PAGES = ["gioi-thieu.html", "dich-vu.html", "du-an.html", "tin-tuc.html", "ho-so-nang-luc.html", "tuyen-dung.html", "lien-he.html"];
   var NAV = PAGES.map(function (p, k) { return [p, T.nav[k]]; });
   var page = (location.pathname.split("/").pop() || "index.html");
   if (page.indexOf(".") === -1) page = "index.html";
@@ -63,11 +63,11 @@
     footer.outerHTML =
       '<footer class="site-footer"><div class="wrap"><div class="f-grid">' +
       '<div class="f-brand"><div class="mark"><img src="' + BASE + 'assets/logo-mark.png" alt="MEGA EC"></div><p><b style="color:#fff">' + T.company + "</b><br>" + T.tagline + '</p><p style="font-size:.85rem">' + T.tax + ": 0304600231</p></div>" +
-      "<div><h4>" + T.explore + "</h4><ul>" + NAV.slice(1).map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + "</a></li>"; }).join("") + "</ul></div>" +
+      "<div><h4>" + T.explore + "</h4><ul>" + NAV.map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h4>" + T.fields + "</h4><ul>" + anchors.map(function (a, k) { return '<li><a href="dich-vu.html#' + a + '">' + T.svc[k] + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h4>" + T.contact + "</h4><ul><li>" + CONTACT.address + '</li><li><a href="tel:' + CONTACT.tel + '">' + CONTACT.phone + '</a></li><li><a href="mailto:' + CONTACT.email + '">' + CONTACT.email + "</a></li></ul></div>" +
-      '</div><div class="f-big" aria-hidden="true">' + T.big + "</div>" +
-      '<div class="f-bottom"><span>© ' + new Date().getFullYear() + " " + T.rights + "</span><span>" + T.motto + "</span></div></div></footer>";
+      '</div>' +
+      '<div class="f-bottom"><span>© ' + new Date().getFullYear() + " " + T.rights + '</span><span><a href="chinh-sach-bao-mat.html">' + T.privacy + "</a> · " + T.motto + "</span></div></div></footer>";
   }
 
   var hdr = document.getElementById("siteHeader");
@@ -112,7 +112,7 @@
     return '<button class="proj reveal" data-id="' + p.id + '" aria-label="' + T.view + ": " + esc(p.title) + '">' +
       '<div class="ph"><img src="' + img(p.images[0]) + '" alt="' + esc(p.title) + '" loading="lazy">' +
       '<div class="tag">' + (p.featured ? '<span class="hot">' + T.featured + "</span>" : "") + "<span>" + L.field[p.field] + "</span></div></div>" +
-      '<div class="body"><div class="meta">' + (p.location ? "<span>📍 " + esc(p.location) + "</span>" : "") + (p.year ? "<span>🗓 " + esc(p.year) + "</span>" : "") + "</div>" +
+      '<div class="body"><div class="meta">' + (p.location ? "<span>" + esc(p.location) + "</span>" : "") + (p.year ? "<span>" + esc(p.year) + "</span>" : "") + "</div>" +
       "<h3>" + esc(p.title) + '</h3><span class="meta">' + L.type[p.type] + '</span><span class="go">' + T.details + ' <span class="arrow">→</span></span></div></button>';
   }
   var featuredEl = document.querySelector("[data-featured]");
@@ -192,6 +192,8 @@
     if (lb.classList.contains("open")) lb.classList.remove("open"); else if (modal.classList.contains("open")) closeModal();
   });
   document.addEventListener("click", function (e) {
+    var z = e.target.closest(".news img, .photo-wall img");
+    if (z) { lb.querySelector("img").src = z.currentSrc || z.src; lb.classList.add("open"); return; }
     var c = e.target.closest(".proj[data-id]"); if (c) openProject(c.dataset.id);
   });
   if (location.hash && P.some(function (p) { return "#" + p.id === location.hash; })) openProject(location.hash.slice(1));
@@ -202,7 +204,7 @@
       e.preventDefault();
       var data = new FormData(f), lines = [];
       data.forEach(function (v, k) { lines.push(k + ": " + v); });
-      window.location.href = "mailto:" + CONTACT.email + "?subject=" + encodeURIComponent(f.dataset.mailto) + "&body=" + encodeURIComponent(lines.join("\n"));
+      window.location.href = "mailto:" + (f.dataset.to || CONTACT.email) + "?subject=" + encodeURIComponent(f.dataset.mailto) + "&body=" + encodeURIComponent(lines.join("\n"));
       var ok = f.querySelector(".form-ok"); if (ok) ok.classList.add("show");
     });
   });

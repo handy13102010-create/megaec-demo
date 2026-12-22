@@ -10,18 +10,18 @@ window.MEGA_PROJECTS = [
     title: "Cải tạo Trạm biến áp 110kV Hỏa Xa",
     location: "TP. Hồ Chí Minh", client: "Tổng công ty Điện lực TP.HCM (EVNHCMC)", year: "2025",
     field: "dien", type: "thi-cong", featured: true,
-    images: ["hoa-xa-3", "hoa-xa-2", "hoa-xa-4", "hoa-xa-1", "hoa-xa-ban-giao", "hoa-xa-5"],
-    overview: "Cải tạo trạm biến áp 110kV Hỏa Xa giữa khu dân cư nội đô, vừa thi công vừa đảm bảo an toàn cung cấp điện cho khu vực.",
+    images: ["hoa-xa-3", "hoa-xa-2", "old-hoa-xa", "hoa-xa-4", "hoa-xa-1", "hoa-xa-ban-giao", "hoa-xa-5", "news-bang-khen"],
+    overview: "MEGA EC thực hiện gói thầu 1A: cung cấp vật tư và thi công toàn bộ trạm (trừ tủ trung thế 24kV). Trạm dùng thiết bị GIS 110kV của LS Electric, cấp điện cho sân bay Tân Sơn Nhất và nhà ga T3 qua 7 lộ 110kV.",
     scope: ["Lắp đặt phần cơ điện (M&E) của trạm", "Lắp đặt thiết bị nhất thứ, nhị thứ", "Phối hợp thí nghiệm, nghiệm thu và bàn giao"],
-    result: "Công trình đã nghiệm thu, bàn giao đưa vào vận hành năm 2025."
+    result: "Đóng điện, nghiệm thu ngày 30/04/2025, đúng dịp kỷ niệm 50 năm Thống nhất đất nước. MEGA EC nhận bằng khen của Liên đoàn Lao động TP.HCM tại lễ gắn biển công trình."
   },
   {
     id: "tba-220kv-vinh-loc",
     title: "Trạm biến áp 220kV Vĩnh Lộc (Bà Quẹo)",
     location: "TP. Hồ Chí Minh", client: "Tổng công ty Điện lực TP.HCM (EVNHCMC)", year: "2025 – 2026",
     field: "dien", type: "thi-cong", featured: true,
-    images: ["vinh-loc-1", "vinh-loc-2"],
-    overview: "Tham gia cung cấp thiết bị và thi công các hệ thống phụ trợ cho trạm biến áp 220kV Vĩnh Lộc.",
+    images: ["vinh-loc-1", "vinh-loc-2", "vinh-loc-ep-coc", "old-vinh-loc"],
+    overview: "Cung cấp vật tư thiết bị và thi công các hệ thống phụ trợ cho trạm biến áp 220kV Vĩnh Lộc (không gồm GIS và máy biến áp). Nền đất cứng lẫn sỏi, mực nước ngầm cao nên phải đổi biện pháp ép cọc; thi công cuốn chiếu để không gián đoạn các hạng mục khác.",
     scope: ["Cung cấp thiết bị", "Hệ thống nối đất, chống sét", "Chiếu sáng, điều hòa thông gió (HVAC)", "Phòng cháy chữa cháy, camera giám sát"],
     result: "Hoàn thành giai đoạn 1 năm 2025, giai đoạn 2 năm 2026."
   },
@@ -30,7 +30,7 @@ window.MEGA_PROJECTS = [
     title: "TBA 110/22kV phía Côn Đảo và ngăn lộ 110kV tại TBA 220kV Vĩnh Châu",
     location: "Côn Đảo – Vĩnh Châu", client: "Ban Quản lý dự án Điện 3 (EVNPMB3)", year: "2025",
     field: "dien", type: "thi-cong", featured: true,
-    images: ["con-dao-1", "con-dao-2", "con-dao-3"],
+    images: ["con-dao-1", "old-con-dao", "con-dao-2", "con-dao-3"],
     overview: "Thi công xây dựng, lắp đặt thiết bị cho trạm biến áp 110/22kV phía Côn Đảo, thuộc dự án cấp điện lưới quốc gia cho huyện đảo.",
     scope: ["Thi công xây dựng trạm", "Lắp đặt thiết bị, trong đó có thiết bị GIS 110kV", "Ngăn lộ 110kV tại TBA 220kV Vĩnh Châu"],
     result: "Hoàn thành năm 2025."
@@ -38,9 +38,9 @@ window.MEGA_PROJECTS = [
   {
     id: "tba-110kv-tan-phu-trung",
     title: "Lắp máy biến áp thứ 2 – TBA 110kV Tân Phú Trung",
-    location: "TP. Hồ Chí Minh", client: "Tổng công ty Điện lực TP.HCM (EVNHCMC)", year: "",
+    location: "TP. Hồ Chí Minh", client: "Tổng công ty Điện lực TP.HCM (EVNHCMC)", year: "2025",
     field: "dien", type: "thi-cong", featured: true,
-    images: ["tan-phu-trung-1", "tan-phu-trung-2", "tan-phu-trung-3"],
+    images: ["old-tan-phu-trung", "tan-phu-trung-1", "tan-phu-trung-2", "tan-phu-trung-3"],
     overview: "Lắp đặt máy biến áp thứ hai, nâng công suất trạm 110kV Tân Phú Trung, đáp ứng nhu cầu phụ tải ngày càng tăng.",
     scope: ["Thi công móng, lắp đặt máy biến áp", "Lắp đặt thiết bị ngăn lộ", "Đấu nối, thí nghiệm, nghiệm thu"],
     result: ""
@@ -50,28 +50,28 @@ window.MEGA_PROJECTS = [
     title: "Xuất tuyến 110kV sau TBA 220kV Dương Kinh",
     location: "Hải Phòng", client: "", year: "",
     field: "dien", type: "thi-cong", featured: true,
-    images: ["duong-kinh-1"],
+    images: ["old-duong-kinh", "duong-kinh-1"],
     overview: "Thi công các xuất tuyến 110kV sau trạm biến áp 220kV Dương Kinh, tăng cường liên kết lưới điện khu vực Hải Phòng.",
-    scope: ["Thi công móng, cột", "Lắp đặt đường dây 110kV", "Đấu nối, nghiệm thu"],
+    scope: ["Xây dựng đường dây 110kV xuất tuyến 3, đoạn từ G3.8 đến cuối tuyến", "Thi công móng, cột", "Đấu nối, nghiệm thu"],
     result: ""
   },
   {
     id: "tba-110kv-cho-lon",
     title: "Cải tạo Trạm biến áp 110kV Chợ Lớn",
-    location: "TP. Hồ Chí Minh", client: "", year: "",
+    location: "TP. Hồ Chí Minh", client: "Tổng công ty Điện lực TP.HCM (EVNHCMC)", year: "2025",
     field: "dien", type: "thi-cong", featured: true,
-    images: ["cho-lon-1", "cho-lon-2"],
+    images: ["old-cho-lon"],
     overview: "Cải tạo, nâng cấp trạm biến áp 110kV Chợ Lớn, nâng cao độ tin cậy cung cấp điện.",
-    scope: ["Tháo dỡ, thay thế thiết bị cũ", "Lắp đặt thiết bị mới", "Thí nghiệm, nghiệm thu"],
+    scope: ["Thi công lắp đặt tủ trung thế GIS 24kV", "Tháo dỡ, thay thế thiết bị cũ", "Thí nghiệm, nghiệm thu"],
     result: ""
   },
   {
     id: "scada-tba-220kv-cong-nghe-cao",
     title: "Cải tạo hệ thống SCADA và điều khiển bảo vệ TBA 220kV Công Nghệ Cao",
-    location: "TP. Hồ Chí Minh", client: "", year: "",
-    field: "dien", type: "thi-cong", featured: false,
-    images: ["scada-1", "scada-2"],
-    overview: "Cải tạo hệ thống SCADA, điều khiển và bảo vệ cho trạm biến áp 220kV Công Nghệ Cao.",
+    location: "TP. Hồ Chí Minh", client: "Công ty Lưới điện Cao thế TP.HCM", year: "2025",
+    field: "dien", type: "thi-cong", featured: true,
+    images: ["old-scada"],
+    overview: "Cải tạo hệ thống SCADA, điều khiển và bảo vệ cho trạm 220kV Công Nghệ Cao, nơi cấp điện cho Intel, Samsung và các nhà máy công nghệ cao. Chuyển sang giao thức IEC 61850 và IEC 60870-5-104, thay RTU/gateway, chạy song song hệ thống cũ và mới để không mất điện, trong 150 ngày.",
     scope: ["Lắp đặt tủ điều khiển, bảo vệ", "Đấu nối hệ thống SCADA", "Thử nghiệm, chạy thử"],
     result: ""
   },
@@ -80,7 +80,7 @@ window.MEGA_PROJECTS = [
     title: "Sửa chữa, bảo dưỡng thiết bị GIS 110kV – trạm 110kV Tân Bình 2",
     location: "TP. Hồ Chí Minh", client: "Công ty Lưới điện Cao thế TP.HCM", year: "2025 – 2026",
     field: "dien", type: "bao-tri", featured: false,
-    images: ["gis-tan-binh-1", "gis-tan-binh-2"],
+    images: ["old-gis-tan-binh", "gis-tan-binh-1", "gis-tan-binh-2"],
     overview: "Bảo dưỡng, sửa chữa thiết bị đóng cắt cách điện khí (GIS) 110kV, đảm bảo trạm vận hành an toàn, liên tục.",
     scope: ["Kiểm tra, bảo dưỡng thiết bị GIS 110kV", "Sửa chữa, thay thế phụ kiện", "Thí nghiệm sau bảo dưỡng"],
     result: ""
@@ -88,9 +88,9 @@ window.MEGA_PROJECTS = [
   {
     id: "gis-110kv-tan-son-nhat",
     title: "Sửa chữa, bảo dưỡng thiết bị GIS 110kV – trạm 110kV Tân Sơn Nhất",
-    location: "TP. Hồ Chí Minh", client: "", year: "",
+    location: "TP. Hồ Chí Minh", client: "Công ty Lưới điện Cao thế TP.HCM", year: "2025 – 2026",
     field: "dien", type: "bao-tri", featured: false,
-    images: ["gis-tsn-1", "gis-tsn-2"],
+    images: ["old-gis-tsn", "gis-tsn-1", "gis-tsn-2", "news-gis-2-tram"],
     overview: "Bảo dưỡng, sửa chữa thiết bị GIS 110kV tại trạm 110kV Tân Sơn Nhất.",
     scope: ["Kiểm tra, bảo dưỡng thiết bị GIS 110kV", "Sửa chữa, thay thế phụ kiện"],
     result: ""
@@ -98,11 +98,21 @@ window.MEGA_PROJECTS = [
   {
     id: "gis-110kv-binh-phu",
     title: "Sửa chữa, bảo dưỡng thiết bị GIS 110kV – trạm 110kV Bình Phú",
-    location: "TP. Hồ Chí Minh", client: "", year: "",
+    location: "TP. Hồ Chí Minh", client: "Công ty Lưới điện Cao thế TP.HCM", year: "2025 – 2026",
     field: "dien", type: "bao-tri", featured: false,
-    images: ["gis-binh-phu-1", "gis-binh-phu-2"],
-    overview: "Bảo dưỡng, sửa chữa thiết bị GIS 110kV tại trạm 110kV Bình Phú.",
-    scope: ["Kiểm tra, bảo dưỡng thiết bị GIS 110kV", "Sửa chữa, thay thế phụ kiện"],
+    images: ["old-gis-binh-phu"],
+    overview: "Bảo dưỡng, sửa chữa thiết bị GIS 110kV tại trạm 110kV Bình Phú. Kế hoạch 45 ngày chia 3 đợt; MEGA EC hoàn thành vượt tiến độ tháng 3/2025, rút ngắn khoảng 15 ngày cắt điện.",
+    scope: ["Kiểm tra, bảo dưỡng thiết bị GIS 110kV", "Xử lý rò khí SF6", "Thí nghiệm rơ le, thử nghiệm điều khiển xa với Điều độ A2"],
+    result: ""
+  },
+  {
+    id: "cap-ngam-110kv-nha-be-viet-thanh",
+    title: "Cáp ngầm 110kV Nhà Bè – Việt Thành, đoạn T8 – T12 (vượt sông)",
+    location: "TP. Hồ Chí Minh", client: "Công ty Lưới điện Cao thế TP.HCM", year: "",
+    field: "dien", type: "thi-cong", featured: false,
+    images: ["news-cap-ngam"],
+    overview: "Thi công tuyến cáp ngầm 110kV vượt sông, phụ thuộc con nước thủy triều nên tổ chức thi công 24/24 theo tiêu chuẩn TCVN và IEC, tiến độ khoảng 3 tháng.",
+    scope: ["Thi công cáp ngầm 110kV vượt sông", "Kéo rải cáp theo con nước", "Thí nghiệm, nghiệm thu theo TCVN, IEC"],
     result: ""
   },
   /* ---- Các hạng mục lấy từ thư mục ảnh "hình ảnh web mega ec" — cần xác nhận lại ---- */
@@ -203,15 +213,20 @@ window.MEGA_LABELS.en = {
 (function (EN) {
   (window.MEGA_PROJECTS || []).forEach(function (p) { if (EN[p.id]) p.en = EN[p.id]; });
 })({
+  "cap-ngam-110kv-nha-be-viet-thanh": {
+    title: "Nha Be – Viet Thanh 110kV Underground Cable, Section T8 – T12 (River Crossing)", location: "Ho Chi Minh City", client: "Ho Chi Minh City High Voltage Grid Company",
+    overview: "Installation of a 110kV underground cable crossing a river. Work followed the tide, so crews ran 24/7 to TCVN and IEC standards over about three months.",
+    scope: ["110kV underground cable river crossing", "Cable pulling timed to the tide", "Testing and acceptance to TCVN and IEC"]
+  },
   "tba-110kv-hoa-xa": {
     title: "Renovation of Hoa Xa 110kV Substation", location: "Ho Chi Minh City", client: "Ho Chi Minh City Power Corporation (EVNHCMC)",
-    overview: "Renovation of the Hoa Xa 110kV substation in a dense urban area, carried out while keeping power supply to the area safe.",
+    overview: "MEGA EC held package 1A: materials supply and construction of the whole substation except the 24kV switchgear. The station uses LS Electric 110kV GIS and feeds Tan Son Nhat airport and Terminal T3 through seven 110kV lines.",
     scope: ["M&E installation for the substation", "Installation of primary and secondary equipment", "Testing, commissioning and handover support"],
-    result: "Accepted and handed over for operation in 2025."
+    result: "Energised and accepted on 30 April 2025. MEGA EC received a certificate of merit from the Ho Chi Minh City Labour Federation at the plaque ceremony."
   },
   "tba-220kv-vinh-loc": {
     title: "Vinh Loc (Ba Queo) 220kV Substation", location: "Ho Chi Minh City", client: "Ho Chi Minh City Power Corporation (EVNHCMC)",
-    overview: "Equipment supply and installation of auxiliary systems for the Vinh Loc 220kV substation.",
+    overview: "Materials supply and installation of auxiliary systems for the Vinh Loc 220kV substation (GIS and transformer not included). Hard gravelly soil and high groundwater forced a change of piling method; work was phased so other packages could continue.",
     scope: ["Equipment supply", "Earthing and lightning protection", "Lighting and HVAC", "Fire protection and CCTV"],
     result: "Phase 1 completed in 2025, phase 2 in 2026."
   },
@@ -229,16 +244,16 @@ window.MEGA_LABELS.en = {
   "xuat-tuyen-110kv-duong-kinh": {
     title: "110kV Outgoing Lines from Duong Kinh 220kV Substation", location: "Hai Phong",
     overview: "Construction of 110kV outgoing lines from the Duong Kinh 220kV substation, strengthening the Hai Phong grid.",
-    scope: ["Foundation and tower works", "110kV line installation", "Connection and commissioning"]
+    scope: ["110kV outgoing line 3, from tower G3.8 to the end of the line", "Foundation and tower works", "Connection and commissioning"]
   },
   "tba-110kv-cho-lon": {
-    title: "Renovation of Cho Lon 110kV Substation", location: "Ho Chi Minh City",
+    title: "Renovation of Cho Lon 110kV Substation", location: "Ho Chi Minh City", client: "Ho Chi Minh City Power Corporation (EVNHCMC)", 
     overview: "Renovation and upgrade of the Cho Lon 110kV substation to improve supply reliability.",
-    scope: ["Removal and replacement of old equipment", "New equipment installation", "Testing and commissioning"]
+    scope: ["Installation of 24kV GIS switchgear", "Removal and replacement of old equipment", "Testing and commissioning"]
   },
   "scada-tba-220kv-cong-nghe-cao": {
-    title: "SCADA, Control and Protection Upgrade – Cong Nghe Cao 220kV Substation", location: "Ho Chi Minh City",
-    overview: "Upgrade of the SCADA, control and protection systems of the Cong Nghe Cao 220kV substation.",
+    title: "SCADA, Control and Protection Upgrade – Cong Nghe Cao 220kV Substation", location: "Ho Chi Minh City", client: "Ho Chi Minh City High Voltage Grid Company", 
+    overview: "Upgrade of the SCADA, control and protection systems of the Cong Nghe Cao 220kV substation, which supplies Intel, Samsung and other high-tech plants. Moved to IEC 61850 and IEC 60870-5-104, replaced the RTU/gateway and ran old and new systems in parallel to avoid outages, in 150 days.",
     scope: ["Control and protection panel installation", "SCADA connection", "Testing and trial run"]
   },
   "gis-110kv-tan-binh-2": {
@@ -247,14 +262,14 @@ window.MEGA_LABELS.en = {
     scope: ["Inspection and maintenance of 110kV GIS", "Repair and replacement of parts", "Post-maintenance testing"]
   },
   "gis-110kv-tan-son-nhat": {
-    title: "110kV GIS Maintenance – Tan Son Nhat 110kV Substation", location: "Ho Chi Minh City",
+    title: "110kV GIS Maintenance – Tan Son Nhat 110kV Substation", location: "Ho Chi Minh City", client: "Ho Chi Minh City High Voltage Grid Company", 
     overview: "Maintenance and repair of 110kV GIS at the Tan Son Nhat 110kV substation.",
     scope: ["Inspection and maintenance of 110kV GIS", "Repair and replacement of parts"]
   },
   "gis-110kv-binh-phu": {
-    title: "110kV GIS Maintenance – Binh Phu 110kV Substation", location: "Ho Chi Minh City",
-    overview: "Maintenance and repair of 110kV GIS at the Binh Phu 110kV substation.",
-    scope: ["Inspection and maintenance of 110kV GIS", "Repair and replacement of parts"]
+    title: "110kV GIS Maintenance – Binh Phu 110kV Substation", location: "Ho Chi Minh City", client: "Ho Chi Minh City High Voltage Grid Company", 
+    overview: "Maintenance and repair of 110kV GIS at the Binh Phu 110kV substation. Planned as 45 days in three stages; MEGA EC finished ahead of schedule in March 2025, cutting about 15 days of outage.",
+    scope: ["Inspection and maintenance of 110kV GIS", "SF6 leak repair", "Relay testing and telecontrol tests with dispatch centre A2"]
   },
   "boc-moi-noi-ong-khi": {
     title: "Field Joint Coating for Gas Pipelines",
