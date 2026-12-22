@@ -97,45 +97,6 @@
     els.forEach(function (e) { io.observe(e); });
   }
 
-  /* ---------- Hero film (~20s loop) ---------- */
-  var hero = document.querySelector("[data-film]");
-  if (hero) {
-    var shots = [].slice.call(hero.querySelectorAll(".film-shot"));
-    var bars = hero.querySelector(".film-progress");
-    var cap = hero.querySelector(".film-caption");
-    var timeEl = hero.querySelector("[data-time]");
-    var toggle = hero.querySelector(".film-toggle");
-    var dur = parseFloat(hero.dataset.shot || "3.4");
-    hero.style.setProperty("--shot", dur + "s");
-    bars.innerHTML = shots.map(function () { return "<i></i>"; }).join("");
-    var ticks = [].slice.call(bars.children), i = -1, timer = null, paused = false, started = Date.now(), elapsed = 0;
-    var total = dur * shots.length;
-    function show(n) {
-      i = n % shots.length;
-      shots.forEach(function (s, k) { s.classList.toggle("on", k === i); });
-      ticks.forEach(function (t, k) {
-        t.classList.remove("on"); t.classList.toggle("done", k < i);
-        if (k === i) { void t.offsetWidth; t.classList.add("on"); }
-      });
-      var im = shots[i].querySelector("img"); void im.offsetWidth;
-      cap.innerHTML = "<small>" + T.scene + " " + String(i + 1).padStart(2, "0") + " / " + String(shots.length).padStart(2, "0") + "</small><strong>" + shots[i].dataset.caption + "</strong>";
-      elapsed = i * dur; started = Date.now();
-    }
-    function next() { show(i + 1); }
-    function play() { clearInterval(timer); timer = setInterval(next, dur * 1000); }
-    show(0); play();
-    setInterval(function () {
-      if (paused) return;
-      var t = Math.min(total, elapsed + (Date.now() - started) / 1000);
-      timeEl.textContent = "00:" + String(Math.floor(t)).padStart(2, "0") + " / 00:" + String(Math.round(total)).padStart(2, "0");
-    }, 250);
-    toggle.addEventListener("click", function () {
-      paused = !paused; hero.classList.toggle("paused", paused);
-      toggle.innerHTML = paused ? "▶" : "❚❚"; toggle.setAttribute("aria-label", paused ? T.play : T.pause);
-      if (paused) { clearInterval(timer); } else { show(i); play(); }
-    });
-  }
-
   /* ---------- Projects ---------- */
   var L0 = window.MEGA_LABELS || { field: {}, type: {} };
   var L = EN && L0.en ? L0.en : L0;
