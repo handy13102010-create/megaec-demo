@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" href="../assets/logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/css/style.css?v=10">
+<link rel="stylesheet" href="../assets/css/style.css?v=11">
 <link rel="preload" as="image" href="../assets/img/vinh-loc-1.webp">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"MEGA EC Co., Ltd.","url":"https://megaec.com.vn","logo":"https://megaec.com.vn/assets/logo-megaec.png","email":"info@megaec.com.vn","telephone":"+84 28 3636 2821","taxID":"0304600231","address":{"@type":"PostalAddress","streetAddress":"LK3-2, N1-2 Street, Saigon Mystery Villas, Binh Trung Ward","addressLocality":"Ho Chi Minh City","addressCountry":"VN"}}</script>
 </head>
@@ -22,6 +22,7 @@
 <div data-header></div>
 
 <main>
+  <!-- HERO: phim dựng TBA 220kV Vĩnh Lộc vẽ bằng code (assets/js/build-film.js), lặp 33 giây -->
   <section class="hero hero-build" aria-label="MEGA EC building the 220kV Vinh Loc substation">
     <canvas class="build-film" data-build-film data-photo="../assets/img/vinh-loc-1.webp" data-photo2="../assets/img/vinh-loc-2.webp" data-photo3="../assets/img/vinh-loc-ep-coc.webp" aria-hidden="true"></canvas>
     <div class="hero-shade"></div>
@@ -34,23 +35,43 @@
         <a class="btn btn-ghost" href="ho-so-nang-luc.html">Company profile</a>
       </div>
     </div>
+    <span class="scroll-cue">Scroll to explore</span>
   </section>
 
-  <div class="wrap">
+  <div class="stats-band"><div class="wrap">
     <div class="stats reveal">
-      <div class="stat"><b>2006</b><span>Founded as Nhan Thinh Electrical Engineering</span></div>
+      <div class="stat"><b data-countup="2006">2006</b><span>Founded as Nhan Thinh Electrical Engineering</span></div>
       <div class="stat"><b>Grade I</b><span>Construction capability certificate for lines and substations</span></div>
       <div class="stat"><b>110–220kV</b><span>Voltage levels of substations we have built</span></div>
       <div class="stat"><b data-countup="19" data-suffix="+">19+</b><span>Featured projects and work packages</span></div>
     </div>
-  </div>
+  </div></div>
+
+  <section class="orbit" data-orbit aria-label="Featured projects">
+    <div class="orbit-sticky">
+      <div class="label"><span>MEGA EC / Our track record</span><span>Projects in motion</span></div>
+      <div class="orbit-copy"><div class="orbit-copy-in">
+        <span class="orbit-num">01</span>
+        <p class="orbit-kicker"></p>
+        <h2 class="orbit-title"></h2>
+        <p class="orbit-text"></p>
+      </div>
+        <button class="orbit-link" type="button">Explore this project <span class="arrow">↗</span></button>
+        <div class="orbit-dots"></div>
+      </div>
+      <div class="orbit-stage"><div class="orbit-ring"></div><div class="orbit-glow"></div></div>
+      <div class="orbit-hint"><span>Every project, a mark of capability.</span><span>Scroll to rotate · Click a photo to open</span></div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true"><div>110–220KV SUBSTATIONS<i>✦</i>GIS EQUIPMENT<i>✦</i>SCADA &amp; PROTECTION<i>✦</i>OIL &amp; GAS<i>✦</i>CORROSION PROTECTION<i>✦</i>MEDIUM-VOLTAGE EQUIPMENT<i>✦</i>110–220KV SUBSTATIONS<i>✦</i>GIS EQUIPMENT<i>✦</i>SCADA &amp; PROTECTION<i>✦</i>OIL &amp; GAS<i>✦</i>CORROSION PROTECTION<i>✦</i>MEDIUM-VOLTAGE EQUIPMENT<i>✦</i></div></div>
 
   <section class="section" id="about">
     <div class="wrap">
       <div class="label"><span>01 / About MEGA EC</span><span>Reputable · Professional · Dedicated</span></div>
       <div class="split">
         <div class="reveal">
-          <h2>Nearly 20 years with <span class="accent">Vietnam's power grid.</span></h2>
+          <h2>Nearly 20 years<br><span class="accent">with Vietnam's power grid.</span></h2>
           <p class="lead">Founded on 3 October 2006 as Nhan Thinh Electrical Engineering Co., Ltd., the company was renamed MEGA EC Co., Ltd. in April 2025.</p>
           <p class="muted">Our engineers have worked on major power and oil &amp; gas projects, from 110–220kV substations in the heart of Ho Chi Minh City to the substation that brings national grid power to Con Dao island.</p>
           <div class="values"><span>REPUTABLE</span><span>PROFESSIONAL</span><span>DEDICATED</span></div>
@@ -64,8 +85,6 @@
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true"><div>110–220KV SUBSTATIONS<i>✦</i>GIS EQUIPMENT<i>✦</i>SCADA &amp; PROTECTION<i>✦</i>OIL &amp; GAS<i>✦</i>CORROSION PROTECTION<i>✦</i>MEDIUM-VOLTAGE EQUIPMENT<i>✦</i>110–220KV SUBSTATIONS<i>✦</i>GIS EQUIPMENT<i>✦</i>SCADA &amp; PROTECTION<i>✦</i>OIL &amp; GAS<i>✦</i>CORROSION PROTECTION<i>✦</i>MEDIUM-VOLTAGE EQUIPMENT<i>✦</i></div></div>
-
   <section class="section tint" id="services">
     <div class="wrap">
       <div class="label"><span>02 / What we do</span><span>4 service lines</span></div>
@@ -73,30 +92,48 @@
         <h2>One partner,<br><span class="accent">the whole project life cycle.</span></h2>
         <p>From equipment supply and installation to routine maintenance, MEGA EC offers complete solutions for the energy industry.</p>
       </div>
-      <div class="services">
-        <a class="service reveal" href="dich-vu.html#thi-cong"><img src="../assets/img/dv-thi-cong.webp" alt="" loading="lazy"><span class="num">01</span><h3>Construction &amp; installation</h3><ul><li>Power projects</li><li>Oil &amp; gas projects</li><li>Field joint coating</li></ul><span class="more">Details <span class="arrow">→</span></span></a>
-        <a class="service reveal" href="dich-vu.html#bao-duong"><img src="../assets/img/dv-bao-duong.webp" alt="" loading="lazy"><span class="num">02</span><h3>Maintenance &amp; repair</h3><ul><li>GIS substation equipment</li><li>Power, refinery and fertilizer plants</li><li>Corrosion protection</li></ul><span class="more">Details <span class="arrow">→</span></span></a>
-        <a class="service reveal" href="dich-vu.html#thuong-mai"><img src="../assets/img/dv-thuong-mai.webp" alt="" loading="lazy"><span class="num">03</span><h3>Equipment trading</h3><ul><li>RMU and GIS equipment</li><li>Oil &amp; gas materials and chemicals</li><li>Online monitoring systems</li></ul><span class="more">Details <span class="arrow">→</span></span></a>
-        <a class="service reveal" href="dich-vu.html#giai-phap"><img src="../assets/img/dv-giai-phap.webp" alt="" loading="lazy"><span class="num">04</span><h3>Engineering solutions</h3><ul><li>Joint ventures and partnerships</li><li>Turnkey solutions</li><li>Training and technology transfer</li></ul><span class="more">Details <span class="arrow">→</span></span></a>
+      <div class="acc-wrap">
+        <div class="acc-photo"><img src="../assets/img/dv-thi-cong.webp" alt="Construction &amp; installation" loading="lazy"><img src="../assets/img/dv-bao-duong.webp" alt="Maintenance &amp; repair" loading="lazy"><img src="../assets/img/dv-thuong-mai.webp" alt="Equipment trading" loading="lazy"><img src="../assets/img/dv-giai-phap.webp" alt="Engineering solutions" loading="lazy"></div>
+        <div class="acc" data-accordion>
+          <div class="acc-item"><button type="button" aria-expanded="false"><small>01</small><b>Construction &amp; installation</b><i>+</i></button><div class="acc-body"><div><p>110–220kV substations, lines, auxiliary systems and oil &amp; gas works.</p><ul><li>Power projects</li><li>Oil &amp; gas projects</li><li>Field joint coating</li></ul><a href="dich-vu.html#thi-cong">Details →</a></div></div></div>
+          <div class="acc-item"><button type="button" aria-expanded="false"><small>02</small><b>Maintenance &amp; repair</b><i>+</i></button><div class="acc-body"><div><p>Keeping GIS substations and plants running safely and continuously.</p><ul><li>110kV GIS substation equipment</li><li>Power, refinery and fertilizer plants</li><li>Corrosion protection</li></ul><a href="dich-vu.html#bao-duong">Details →</a></div></div></div>
+          <div class="acc-item"><button type="button" aria-expanded="false"><small>03</small><b>Equipment trading</b><i>+</i></button><div class="acc-body"><div><p>Materials and equipment of the right specification and traceable origin.</p><ul><li>RMU and GIS equipment</li><li>Oil &amp; gas materials and chemicals</li><li>Online monitoring systems</li></ul><a href="dich-vu.html#thuong-mai">Details →</a></div></div></div>
+          <div class="acc-item"><button type="button" aria-expanded="false"><small>04</small><b>Engineering solutions</b><i>+</i></button><div class="acc-body"><div><p>Complete solutions and joint investment with our partners.</p><ul><li>Joint ventures and partnerships</li><li>Turnkey solutions</li><li>Training and technology transfer</li></ul><a href="dich-vu.html#giai-phap">Details →</a></div></div></div>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="story" data-story style="height:320vh" aria-label="Project stories">
+    <div class="story-sticky">
+      <div class="story-slide on"><img src="../assets/img/hoa-xa-3.webp" alt="" ></div>
+      <div class="story-slide"><img src="../assets/img/con-dao-1.webp" alt="" loading="lazy"></div>
+      <div class="story-slide"><img src="../assets/img/gis-tan-binh-1.webp" alt="" loading="lazy"></div>
+      <div class="wrap story-top"><div class="label"><span>03 / Project stories</span><span class="story-counter">01 / 03</span></div></div>
+      <div class="wrap story-texts" style="position:absolute;left:0;right:0;margin:auto">
+        <div class="story-text on"><span class="kicker">Power / Construction</span><h2>Hoa Xa.<br><span class="accent">Energised on 30 April.</span></h2><p>Package 1A: the whole 110kV substation that feeds Tan Son Nhat airport and Terminal T3.</p><a href="du-an.html#tba-110kv-hoa-xa">Explore the project ↗</a></div>
+        <div class="story-text"><span class="kicker">Power / Construction</span><h2>Con Dao.<br><span class="accent">Grid power to the island.</span></h2><p>Civil works and equipment installation for the 110/22kV substation on Con Dao, including 110kV GIS.</p><a href="du-an.html#tba-110kv-con-dao">Explore the project ↗</a></div>
+        <div class="story-text"><span class="kicker">Power / Maintenance</span><h2>110kV GIS.<br><span class="accent">Always running.</span></h2><p>Maintenance and repair of GIS at Tan Binh 2, Tan Son Nhat and Binh Phu substations.</p><a href="du-an.html#gis-110kv-tan-binh-2">Explore the project ↗</a></div>
+      </div>
+      <div class="wrap story-progress" style="position:absolute;left:0;right:0;margin:auto"><i></i><i></i><i></i></div>
     </div>
   </section>
 
   <section class="section" id="projects">
     <div class="wrap">
-      <div class="label"><span>03 / Featured projects</span><span>Real sites</span></div>
+      <div class="label"><span>04 / Project portfolio</span><span>Real sites</span></div>
       <div class="sec-head reveal">
         <h2>Capability<br><span class="accent">proven on site.</span></h2>
         <p>Every project shows its overview, scope of work and site photos, so owners can assess our capability quickly during tender evaluation.</p>
       </div>
       <div class="proj-grid" data-featured></div>
-      <p style="text-align:center;margin-top:44px"><a class="btn btn-primary" href="du-an.html">See all <span data-project-count></span> projects <span class="arrow">→</span></a></p>
+      <p style="text-align:center;margin-top:48px"><a class="btn btn-primary" href="du-an.html">See all <span data-project-count></span> projects <span class="arrow">→</span></a></p>
     </div>
   </section>
 
   <section class="section dark">
     <div class="wrap">
-      <div class="label"><span>04 / How we work</span><span>Safety · Quality · Schedule</span></div>
+      <div class="label"><span>05 / How we work</span><span>Safety · Quality · Schedule</span></div>
       <div class="sec-head reveal">
         <h2>Right from the start,<br><span class="accent">delivered as promised.</span></h2>
         <p>A standard process keeps quality, safety and schedule under control in every work package.</p>
@@ -113,42 +150,47 @@
 
   <section class="section">
     <div class="wrap">
-      <div class="label"><span>05 / Clients</span><span>Working with the power sector</span></div>
-      <div class="sec-head reveal"><h2>Trusted by<br><span class="accent">leading utilities.</span></h2><p>MEGA EC has delivered construction and maintenance packages for power corporations and power project management boards.</p></div>
-      <div class="clients reveal">
-        <div class="client"><b>EVNHCMC</b><span>Ho Chi Minh City Power Corporation</span></div>
-        <div class="client"><b>EVNPMB3</b><span>Power Project Management Board 3</span></div>
-        <div class="client"><b>High Voltage Grid</b><span>Ho Chi Minh City High Voltage Grid Company</span></div>
-        <div class="client"><b>+ Partners</b><span>EPC contractors, power plants, oil &amp; gas</span></div>
+      <div class="label"><span>06 / News</span><a href="tin-tuc.html">All news →</a></div>
+      <div class="sec-head reveal"><h2>Latest stories.<br><span class="accent">From our sites.</span></h2><p>Project milestones, partnerships and team activities at MEGA EC.</p></div>
+      <div class="news-teaser">
+        <a class="nt reveal" href="tin-tuc.html"><div class="ph"><img src="../assets/img/news-dic.webp" alt="" loading="lazy"></div><time>12.01.2026</time><h3>MEGA EC signs a cooperation agreement with DIC No.2</h3></a>
+        <a class="nt reveal" href="tin-tuc.html"><div class="ph"><img src="../assets/img/old-hoa-xa.webp" alt="" loading="lazy"></div><time>04.12.2025</time><h3>Hoa Xa 110kV substation completed on 30 April</h3></a>
+        <a class="nt reveal" href="tin-tuc.html"><div class="ph"><img src="../assets/img/news-cap-ngam.webp" alt="" loading="lazy"></div><time>04.12.2025</time><h3>Laying the Nha Be – Viet Thanh 110kV cable under a river</h3></a>
       </div>
     </div>
   </section>
 
   <section class="section tint">
     <div class="wrap">
-      <div class="gallery-strip reveal">
-        <img src="../assets/img/hoa-xa-ban-giao.webp" alt="Plaque ceremony at Hoa Xa 110kV substation" loading="lazy" style="object-position:50% 75%">
-        <img src="../assets/img/hoa-xa-5.webp" alt="Handover of Hoa Xa 110kV substation" loading="lazy">
-        <img src="../assets/img/vinh-loc-2.webp" alt="Groundbreaking at Vinh Loc 220kV substation" loading="lazy">
-        <img src="../assets/img/doi-ngu-2.webp" alt="MEGA EC staff" loading="lazy">
-        <img src="../assets/img/gia-dinh-mega.webp" alt="MEGA EC family day" loading="lazy">
+      <div class="label"><span>07 / Clients</span><span>Working with the power sector</span></div>
+      <div class="clients reveal">
+        <div class="client"><b>EVNHCMC</b><span>Ho Chi Minh City Power Corporation</span></div>
+        <div class="client"><b>EVNPMB3</b><span>Power Project Management Board 3</span></div>
+        <div class="client"><b>High Voltage Grid</b><span>Ho Chi Minh City High Voltage Grid Company</span></div>
+        <div class="client"><b>DIC No. 2</b><span>Partner for joint bidding and delivery (2026)</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section">
+  <section class="section contact-big">
     <div class="wrap">
-      <div class="cta reveal">
-        <h2>Planning a power or oil &amp; gas project?</h2>
-        <div class="actions"><a class="btn btn-light" href="lien-he.html">Talk to us <span class="arrow">→</span></a><a class="btn btn-ghost" href="ho-so-nang-luc.html">Get our company profile</a></div>
+      <div class="label"><span>08 / Let's talk</span><span>Partnerships · Quotes</span></div>
+      <h2 class="reveal">Let's build<br><span class="accent">what's next.</span></h2>
+      <a class="big-phone" href="tel:+842836362821">+84 28 3636 2821 <span class="arrow">↗</span></a>
+      <div class="offices">
+        <div><small>Head office</small><p>LK3-2, N1-2 Street, Saigon Mystery Villas, Binh Trung Ward, Ho Chi Minh City</p></div>
+        <div><small>Email</small><p><a href="mailto:info@megaec.com.vn">info@megaec.com.vn</a></p></div>
+        <div><small>Send a request</small><p><a href="lien-he.html">Request a consultation or quote →</a></p></div>
       </div>
     </div>
   </section>
 </main>
 
 <div data-footer></div>
-<script src="../assets/js/data.js?v=10"></script>
-<script src="../assets/js/main.js?v=10"></script>
-<script src="../assets/js/build-film.js?v=10"></script>
+<script src="../assets/js/data.js?v=11"></script>
+<script src="../assets/js/main.js?v=11"></script>
+<script src="../assets/js/build-film.js?v=11"></script>
+<script src="../assets/js/fx.js?v=11"></script>
+<script src="../assets/js/chat.js?v=11"></script>
 </body>
 </html>

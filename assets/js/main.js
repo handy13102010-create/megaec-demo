@@ -66,7 +66,7 @@
       "<div><h4>" + T.explore + "</h4><ul>" + NAV.map(function (n) { return '<li><a href="' + n[0] + '">' + n[1] + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h4>" + T.fields + "</h4><ul>" + anchors.map(function (a, k) { return '<li><a href="dich-vu.html#' + a + '">' + T.svc[k] + "</a></li>"; }).join("") + "</ul></div>" +
       "<div><h4>" + T.contact + "</h4><ul><li>" + CONTACT.address + '</li><li><a href="tel:' + CONTACT.tel + '">' + CONTACT.phone + '</a></li><li><a href="mailto:' + CONTACT.email + '">' + CONTACT.email + "</a></li></ul></div>" +
-      '</div>' +
+      '</div><div class="f-word" aria-hidden="true">MEGA EC</div>' +
       '<div class="f-bottom"><span>© ' + new Date().getFullYear() + " " + T.rights + '</span><span><a href="chinh-sach-bao-mat.html">' + T.privacy + "</a> · " + T.motto + "</span></div></div></footer>";
   }
 
@@ -220,5 +220,6 @@
     io.observe(el);
   });
 
+  window.MEGA = { P: P, L: L, EN: EN, BASE: BASE, img: img, open: openProject, reveal: observeReveal, contact: CONTACT };
   observeReveal();
 })();
