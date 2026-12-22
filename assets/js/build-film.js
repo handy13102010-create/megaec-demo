@@ -1,26 +1,28 @@
 /* MEGA EC – Phim dựng TBA 220kV Vĩnh Lộc (Bà Quẹo): từ bãi đất trống đến đóng điện.
-   Vẽ bằng canvas, lặp 26 giây. Không cần thư viện.
+   Vẽ bằng canvas, lặp 30 giây. Không cần thư viện.
    Trang dùng: <canvas data-build-film data-photo="assets/img/vinh-loc-1.webp"></canvas>
    Hàm MegaBuildFilm.create(canvas, {lang, photo, fixed}) trả về {render(t), start(), stop()}. */
 (function (root) {
   "use strict";
-  var W = 1920, H = 1080, TOTAL = 26;
+  var W = 1920, H = 1080, TOTAL = 30;
   var COLS = [1040, 1300, 1560, 1820], TOP = 390, MID = 520, BASE = 722, FY = 880;
   var TXT = {
     vi: {
       tag: "TBA 220kV VĨNH LỘC · BÀ QUẸO", banner: "CHẤN HƯNG · MEGA EC", banner2: "CÔNG TRƯỜNG TBA 220kV VĨNH LỘC",
       sign: "NHÀ ĐIỀU KHIỂN", progress: "Tiến độ",
       stages: ["Hiện trạng: bãi đất trống (ảnh thực tế)", "Khảo sát, định vị mặt bằng", "Đào móng, đổ bê tông móng",
-        "Dựng cột và xà thép 220kV", "Lắp máy biến áp, xây nhà điều khiển", "Kéo dây, đấu nối thiết bị", "Đóng điện, trạm vào vận hành"]
+        "Dựng cột và xà thép 220kV", "Lắp máy biến áp, xây nhà điều khiển", "Kéo dây, đấu nối thiết bị", "Đóng điện thành công", "Hoàn thành TBA 220kV Vĩnh Lộc"],
+      kc: "Lễ khởi công 02/04/2024 · ảnh thực tế", crew: "Đội thi công Chấn Hưng"
     },
     en: {
       tag: "220kV VINH LOC SUBSTATION · HCMC", banner: "CHAN HUNG · MEGA EC", banner2: "220kV VINH LOC SUBSTATION SITE",
       sign: "CONTROL BUILDING", progress: "Progress",
       stages: ["Today: an empty gravel lot (real photo)", "Survey and setting-out", "Excavation and concrete footings",
-        "Erecting the 220kV steel gantries", "Transformer and control building", "Stringing and connecting equipment", "Energised and in service"]
+        "Erecting the 220kV steel gantries", "Transformer and control building", "Stringing and connecting equipment", "Energised", "220kV Vinh Loc substation completed"],
+      kc: "Groundbreaking, 2 April 2024 · real photo", crew: "Chan Hung site crew"
     }
   };
-  var ST = [0, 3, 6, 10, 14.5, 18.6, 21.6];
+  var ST = [0, 3, 6, 10, 14.5, 18.6, 21.6, 24.2];
 
   function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
   function seg(t, a, b) { return cl((t - a) / (b - a), 0, 1); }
@@ -35,7 +37,7 @@
   }
   function line(c, x1, y1, x2, y2) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
 
-  var STEEL = "#6f7d8f", STEEL_D = "#556273", AMBER = [246, 178, 40], RED = "#d42a26", RED_D = "#a11d1a";
+  var STEEL = "#6f7d8f", STEEL_D = "#556273", AMBER = [246, 178, 40], SUIT = "#c6ccd2", SUIT_D = "#a3abb4", TRIM = "#1d5fd0";
 
   /* ---------- static background (city, fence, gravel) ---------- */
   function buildBg(scale) {
@@ -242,31 +244,46 @@
     c.save(); c.translate(x, y); c.scale(s * face, s);
     c.fillStyle = "rgba(0,0,0,.22)"; c.beginPath(); c.ellipse(0, 0, 16, 4, 0, 0, 7); c.fill();
     var sw = mode === "walk" ? Math.sin(ph) : 0;
-    c.lineCap = "round"; c.strokeStyle = RED_D; c.lineWidth = 7.5;
+    c.lineCap = "round"; c.strokeStyle = SUIT_D; c.lineWidth = 7.5;
     line(c, -3, -30, -3 + sw * 10, -3); line(c, 3, -30, 3 - sw * 10, -3);
     c.fillStyle = "#2a2f36"; c.fillRect(-7 + sw * 10, -5, 10, 5); c.fillRect(-1 - sw * 10, -5, 10, 5);
-    c.fillStyle = RED; rr(c, -10, -56, 20, 30, 6); c.fill();
-    c.fillStyle = "#eef3f6"; c.fillRect(-10, -42, 20, 3); c.fillRect(-10, -34, 20, 2);
-    c.strokeStyle = RED; c.lineWidth = 6;
-    if (mode === "walk") { line(c, -4, -50, -4 - sw * 9, -32); line(c, 4, -50, 4 + sw * 9, -32); }
-    else if (mode === "work") { var h = Math.sin(ph * 1.6); line(c, -4, -50, -6, -32); line(c, 4, -50, 16, -42 + h * 9);
-      c.strokeStyle = "#5b4636"; c.lineWidth = 3; line(c, 16, -42 + h * 9, 24, -50 + h * 12); c.fillStyle = "#3a4048"; c.fillRect(20, -56 + h * 12, 10, 6); }
-    else if (mode === "wave") { var wv = Math.sin(ph * 1.3) * 6; line(c, -4, -50, -16, -72 + wv); line(c, 4, -50, 16, -72 - wv); }
-    else if (mode === "signal") { line(c, -4, -50, -6, -32); line(c, 4, -50, 22, -66 + Math.sin(ph) * 3); }
-    else if (mode === "survey") { line(c, -4, -50, -6, -32); line(c, 4, -50, 18, -54); }
-    else { line(c, -4, -50, -6, -32); line(c, 4, -50, 6, -32); }
+    c.fillStyle = SUIT; rr(c, -10, -56, 20, 30, 6); c.fill(); c.strokeStyle = "rgba(40,52,66,.55)"; c.lineWidth = 1; c.stroke();
+    c.fillStyle = TRIM; c.fillRect(-10, -55, 20, 5); c.fillRect(-10, -29, 20, 3);
+    c.fillStyle = "#eef3f6"; c.fillRect(-10, -38, 20, 2);
+    if (face < 0) { c.save(); c.scale(-1, 1); }
+    c.fillStyle = TRIM; c.fillRect(1, -48, 8, 7); c.fillStyle = "#fff"; c.font = "800 5px sans-serif"; c.textAlign = "center"; c.fillText("CH", 5, -42.6);
+    if (face < 0) c.restore();
+    c.strokeStyle = SUIT; c.lineWidth = 6;
+    var arms;
+    if (mode === "walk") arms = [[-4 - sw * 9, -32], [4 + sw * 9, -32]];
+    else if (mode === "work") { var h = Math.sin(ph * 1.6); arms = [[-6, -32], [16, -42 + h * 9]];
+      c.save(); c.strokeStyle = "#5b4636"; c.lineWidth = 3; line(c, 16, -42 + h * 9, 24, -50 + h * 12); c.fillStyle = "#3a4048"; c.fillRect(20, -56 + h * 12, 10, 6); c.restore(); }
+    else if (mode === "wave") { var wv = Math.sin(ph * 1.3) * 6; arms = [[-16, -72 + wv], [16, -72 - wv]]; }
+    else if (mode === "signal") arms = [[-6, -32], [22, -66 + Math.sin(ph) * 3]];
+    else if (mode === "survey") arms = [[-6, -32], [18, -54]];
+    else if (mode === "flag") { arms = [[-6, -32], [12, -60]];
+      c.save(); c.strokeStyle = "#7a838e"; c.lineWidth = 2; line(c, 12, -40, 12, -122);
+      var fw = Math.sin(ph * 1.2) * 3; c.fillStyle = TRIM; c.beginPath(); c.moveTo(12, -122); c.quadraticCurveTo(34, -126 + fw, 56, -120); c.lineTo(56, -92); c.quadraticCurveTo(34, -98 - fw, 12, -94); c.closePath(); c.fill();
+      c.fillStyle = "#fff"; c.font = "800 14px sans-serif"; c.textAlign = "center"; c.fillText("CH", 34, -102); c.restore(); }
+    else arms = [[-6, -32], [6, -32]];
+    line(c, -4, -50, arms[0][0], arms[0][1]); line(c, 4, -50, arms[1][0], arms[1][1]);
+    c.fillStyle = TRIM; c.beginPath(); c.arc(arms[0][0], arms[0][1], 2.6, 0, 7); c.arc(arms[1][0], arms[1][1], 2.6, 0, 7); c.fill();
     c.lineCap = "butt";
     c.fillStyle = "#e0b48c"; c.beginPath(); c.arc(0, -63, 7.5, 0, 7); c.fill();
-    c.fillStyle = "#f4f6f8"; c.beginPath(); c.arc(0, -65, 9, Math.PI, 0); c.fill(); c.fillRect(-11, -66, 22, 3);
+    c.fillStyle = "#f8f9fa"; c.beginPath(); c.arc(0, -65, 9, Math.PI, 0); c.fill(); c.fillRect(-11, -66, 22, 3);
+    c.fillStyle = TRIM; c.fillRect(-3, -71, 6, 4);
     c.restore();
   }
   // worker tracks: [t, x, y, mode]; walking between keyframes whose positions differ
   var CREW = [
-    [[3.0, 1990, 930, "walk"], [4.4, 1150, 930, "survey"], [6.2, 1150, 930, "stand"], [7.0, 1010, 955, "work"], [10.6, 1010, 955, "stand"], [11.3, 1190, 950, "signal"], [15.2, 1190, 950, "stand"], [16.0, 1080, 975, "work"], [19.4, 1080, 975, "stand"], [21.7, 1150, 1002, "wave"]],
-    [[3.2, 1990, 905, "walk"], [4.9, 1320, 905, "work"], [5.6, 1320, 905, "stand"], [6.2, 1560, 905, "work"], [7.5, 1560, 905, "stand"], [8.3, 1450, 922, "work"], [15.0, 1450, 922, "stand"], [15.8, 1650, 925, "work"], [19.0, 1650, 925, "stand"], [21.8, 1236, 1006, "wave"]],
-    [[3.5, 1990, 912, "walk"], [5.2, 1720, 912, "work"], [9.0, 1720, 912, "stand"], [9.8, 1795, 928, "work"], [19.2, 1795, 928, "stand"], [21.9, 1316, 998, "wave"]],
-    [[10.2, 1990, 945, "walk"], [12.2, 1060, 945, "work"], [14.6, 1060, 945, "stand"], [15.3, 1150, 962, "work"], [19.6, 1150, 962, "stand"], [21.8, 1082, 994, "wave"]],
-    [[10.5, 1990, 958, "walk"], [12.4, 1575, 958, "work"], [15.0, 1575, 958, "stand"], [15.6, 1548, 936, "signal"], [19.6, 1548, 936, "stand"], [22.0, 1392, 1004, "wave"]]
+    [[3.0, 1990, 930, "walk"], [4.4, 1150, 930, "survey"], [6.2, 1150, 930, "stand"], [7.0, 1010, 955, "work"], [10.6, 1010, 955, "stand"], [11.3, 1190, 950, "signal"], [15.2, 1190, 950, "stand"], [16.0, 1080, 975, "work"], [19.4, 1080, 975, "stand"], [21.7, 1070, 1052, "stand"], [24.9, 1070, 1052, "wave"]],
+    [[3.2, 1990, 905, "walk"], [4.9, 1320, 905, "work"], [5.6, 1320, 905, "stand"], [6.2, 1560, 905, "work"], [7.5, 1560, 905, "stand"], [8.3, 1450, 922, "work"], [15.0, 1450, 922, "stand"], [15.8, 1650, 925, "work"], [19.0, 1650, 925, "stand"], [21.8, 1280, 1052, "flag"]],
+    [[3.5, 1990, 912, "walk"], [5.2, 1720, 912, "work"], [9.0, 1720, 912, "stand"], [9.8, 1795, 928, "work"], [19.2, 1795, 928, "stand"], [21.9, 1350, 1052, "stand"], [25.1, 1350, 1052, "wave"]],
+    [[10.2, 1990, 945, "walk"], [12.2, 1060, 945, "work"], [14.6, 1060, 945, "stand"], [15.3, 1150, 962, "work"], [19.6, 1150, 962, "stand"], [21.8, 1140, 1052, "stand"], [25.0, 1140, 1052, "wave"]],
+    [[10.5, 1990, 958, "walk"], [12.4, 1575, 958, "work"], [15.0, 1575, 958, "stand"], [15.6, 1548, 936, "signal"], [19.6, 1548, 936, "stand"], [22.0, 1420, 1052, "stand"], [24.9, 1420, 1052, "wave"]],
+    [[21.4, 1990, 1004, "walk"], [23.4, 1490, 1052, "stand"], [25.2, 1490, 1052, "wave"]],
+    [[21.6, 1990, 1004, "walk"], [24.0, 1210, 1052, "stand"], [25.0, 1210, 1052, "wave"]],
+    [[21.2, 1990, 1004, "walk"], [23.8, 1000, 1052, "stand"], [25.3, 1000, 1052, "wave"]]
   ];
   function crewAt(K, t) {
     if (t < K[0][0]) return null;
@@ -276,7 +293,7 @@
       var u = seg(t, a[0], b[0]), d = Math.hypot(b[1] - a[1], b[2] - a[2]);
       return { x: lp(a[1], b[1], u), y: lp(a[2], b[2], u), mode: "walk", face: b[1] < a[1] ? -1 : 1, ph: t * cl(d / (b[0] - a[0]) / 34, 6, 16) };
     }
-    return { x: a[1], y: a[2], mode: a[3], face: a[3] === "wave" ? 1 : -1, ph: t * 6 + a[1] };
+    return { x: a[1], y: a[2], mode: a[3], face: /wave|flag|stand/.test(a[3]) ? 1 : -1, ph: t * 6 + a[1] };
   }
 
   /* ---------- crane choreography ---------- */
@@ -319,8 +336,9 @@
   /* ---------- frame ---------- */
   var CAM = { x: 520, y: 293, k: W / 1400 }; // frame the site, not the whole street
   function scene(c, t, bg, lang, photo) {
-    var n = ez(seg(t, 21.6, 23.4)), i, j, k;
+    var n = 0, i, j, k, z = 1 + .15 * ez(seg(t, 24.2, 28));
     c.save(); c.scale(CAM.k, CAM.k); c.translate(-CAM.x, -CAM.y);
+    c.translate(1245, 1078); c.scale(z, z); c.translate(-1245, -1078);
     var g = c.createLinearGradient(0, 0, 0, 700);
     g.addColorStop(0, rgb(mixc([92, 156, 218], [22, 40, 92], n))); g.addColorStop(1, rgb(mixc([212, 230, 244], [240, 150, 104], n)));
     c.fillStyle = g; c.fillRect(0, 0, W, 702);
@@ -409,30 +427,23 @@
     }
     tripod(c, 1122, 930, seg(t, 4.2, 4.5) * (1 - seg(t, 6.2, 6.5)));
     var crew = CREW.map(function (K) { return crewAt(K, t); }).filter(Boolean).sort(function (a, b) { return a.y - b.y; });
-    crew.forEach(function (w) { worker(c, w.x, w.y, lp(.92, 1.08, seg(w.y, 900, 1010)), w.ph, w.mode, w.face); });
+    crew.forEach(function (w) { worker(c, w.x, w.y, lp(.92, 1.08, seg(w.y, 900, 1010)) + .42 * seg(w.y, 1010, 1052), w.ph, w.mode, w.face); });
 
-    // dusk + energised
-    if (n > 0) {
-      c.fillStyle = "rgba(8,18,46," + .42 * n + ")"; c.fillRect(0, 0, W, H);
-      var glow = function (x, y, r, col, a) { var gg = c.createRadialGradient(x, y, 0, x, y, r); gg.addColorStop(0, rgb(col, a)); gg.addColorStop(1, rgb(col, 0)); c.fillStyle = gg; c.fillRect(x - r, y - r, r * 2, r * 2); };
-      glow(935, 300, 140, [255, 214, 140], .55 * n);
-      c.fillStyle = rgb([255, 214, 120], .9 * n); for (i = 0; i < 4; i++) c.fillRect(1634 + i * 56, FY - 98, 40, 32);
-      COLS.forEach(function (x) { glow(x, MID - 6, 90, [255, 230, 170], .35 * n); });
-      glow(1300, 800, 220, [120, 200, 255], .18 * n);
-      var e = seg(t, 22.3, 22.9);
-      if (e > 0) {
-        c.strokeStyle = "rgba(120,210,255," + .55 * e + ")"; c.lineWidth = 2.4;
-        WIRES.concat(DROPS).forEach(function (w) { wire(c, w, 1); });
-        WIRES.forEach(function (w, m) {
-          for (var q = 0; q < 1; q++) {
-            var u = ((t - 22.3) * .55 + m * .17 + q * .5) % 1, pp = wirePts(w[0], w[1], w[2], w[3], w[4], u);
-            glow(pp[0], pp[1], 9, [170, 235, 255], .8 * e);
-          }
-        });
-        c.fillStyle = "#3dff8a"; c.beginPath(); c.arc(1372, FY - 120, 4, 0, 7); c.fill();
-      }
-      var fl = seg(t, 22.2, 22.35) * (1 - seg(t, 22.35, 23.1)); if (fl > 0) { c.fillStyle = "rgba(220,240,255," + .35 * fl + ")"; c.fillRect(0, 0, W, H); }
+    // energised (daylight)
+    var glow = function (x, y, r, col, a) { var gg = c.createRadialGradient(x, y, 0, x, y, r); gg.addColorStop(0, rgb(col, a)); gg.addColorStop(1, rgb(col, 0)); c.fillStyle = gg; c.fillRect(x - r, y - r, r * 2, r * 2); };
+    var e = seg(t, 22.3, 22.9);
+    if (e > 0) {
+      c.strokeStyle = "rgba(60,170,255," + .6 * e + ")"; c.lineWidth = 2.6;
+      WIRES.concat(DROPS).forEach(function (w) { wire(c, w, 1); });
+      WIRES.forEach(function (w, m) {
+        var u = ((t - 22.3) * .55 + m * .17) % 1, pp = wirePts(w[0], w[1], w[2], w[3], w[4], u);
+        glow(pp[0], pp[1], 10, [90, 200, 255], .9 * e);
+      });
+      glow(1300, 790, 200, [90, 190, 255], .16 * e);
+      c.fillStyle = "#18d36b"; c.beginPath(); c.arc(1372, FY - 120, 4, 0, 7); c.fill();
+      c.fillStyle = rgb([255, 214, 120], .7 * e); for (i = 0; i < 4; i++) c.fillRect(1634 + i * 56, FY - 98, 40, 32);
     }
+    var fl = seg(t, 22.2, 22.35) * (1 - seg(t, 22.35, 23.1)); if (fl > 0) { c.fillStyle = "rgba(220,240,255," + .45 * fl + ")"; c.fillRect(0, 0, W, H); }
     c.restore();
     // opening: the real site photo
     var pa = 1 - seg(t, 2.4, 3.4);
@@ -445,10 +456,10 @@
   function label(c, t, sw, lang) {
     var L = TXT[lang], sc = cl(sw / 1440, .62, 1.2), si = 0;
     for (var i = 0; i < ST.length; i++) if (t >= ST[i]) si = i;
-    var a = seg(t, ST[si], ST[si] + .45) * (1 - seg(t, 25.2, 25.7)), x = sw - Math.round((sw < 600 ? 28 : 40) * sc), y = Math.round(sw < 600 ? 104 : 116 + 10 * sc);
+    var a = seg(t, ST[si], ST[si] + .45) * (1 - seg(t, 29.2, 29.7)), x = sw - Math.round((sw < 600 ? 28 : 40) * sc), y = Math.round(sw < 600 ? 104 : 116 + 10 * sc);
     var pr = Math.round(seg(t, 3, 21.6) * 100);
     c.save(); c.textAlign = "right"; c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 14;
-    c.globalAlpha = seg(t, .3, .9) * (1 - seg(t, 25.2, 25.7));
+    c.globalAlpha = seg(t, .3, .9) * (1 - seg(t, 29.2, 29.7));
     c.fillStyle = "#bfe4ff"; c.font = "700 " + Math.round(13 * sc) + "px 'Be Vietnam Pro', sans-serif";
     if ("letterSpacing" in c) c.letterSpacing = Math.round(2 * sc) + "px";
     c.fillText(L.tag, x, y);
@@ -456,7 +467,7 @@
     c.globalAlpha = a; c.fillStyle = "#fff"; var fs = Math.round(26 * sc); c.font = "700 " + fs + "px 'Be Vietnam Pro', sans-serif";
     var tw = c.measureText(L.stages[si]).width, room = sw - 2 * (sw - x); if (tw > room) { fs = Math.floor(fs * room / tw); c.font = "700 " + fs + "px 'Be Vietnam Pro', sans-serif"; }
     c.fillText(L.stages[si], x, y + Math.round(36 * sc) + (1 - a) * 8);
-    c.globalAlpha = seg(t, .3, .9) * (1 - seg(t, 25.2, 25.7)); c.shadowBlur = 0;
+    c.globalAlpha = seg(t, .3, .9) * (1 - seg(t, 29.2, 29.7)); c.shadowBlur = 0;
     var bw = Math.round(260 * sc), by = y + Math.round(56 * sc);
     c.fillStyle = "rgba(255,255,255,.3)"; c.fillRect(x - bw, by, bw, 3);
     c.fillStyle = "#ffb020"; c.fillRect(x - bw, by, bw * pr / 100, 3);
@@ -465,10 +476,24 @@
     c.restore();
   }
 
+  // real photo of the 220kV Vinh Loc groundbreaking, shown as a card
+  function inset(c, t, sw, img, lang) {
+    var a = seg(t, 3.3, 3.8) * (1 - seg(t, 6.6, 7.1));
+    if (a <= 0 || sw < 900 || !img || !img.complete || !img.naturalWidth) return;
+    var sc = cl(sw / 1440, .8, 1.25), w = Math.round(300 * sc), h = Math.round(w * img.naturalHeight / img.naturalWidth), x = sw - Math.round(40 * sc) - w, y = Math.round(220 * sc);
+    c.save(); c.globalAlpha = a; c.translate(x + w / 2, y + h / 2 + (1 - a) * 14); c.rotate(-.025);
+    c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 24; c.fillStyle = "#fff"; c.fillRect(-w / 2 - 8, -h / 2 - 8, w + 16, h + 44);
+    c.shadowBlur = 0; c.drawImage(img, -w / 2, -h / 2, w, h);
+    c.fillStyle = "#061230"; c.font = "700 " + Math.round(12 * sc) + "px 'Be Vietnam Pro', sans-serif"; c.textAlign = "left";
+    c.fillText(TXT[lang].kc, -w / 2, h / 2 + 24);
+    c.restore();
+  }
+
   function create(canvas, opts) {
     opts = opts || {};
     var lang = opts.lang === "en" ? "en" : "vi", ctx = canvas.getContext("2d"), bg = null, bgScale = 0, photo = null, raf = 0, t0 = 0, run = false;
     if (opts.photo) { photo = new Image(); photo.src = opts.photo; }
+    var photo2 = null; if (opts.photo2) { photo2 = new Image(); photo2.src = opts.photo2; }
     var sw = W, sh = H, dpr = 1, s = 1, ox = 0, oy = 0;
     function fit() {
       if (opts.fixed) { sw = canvas.width; sh = canvas.height; dpr = 1; }
@@ -492,7 +517,8 @@
       scene(ctx, t, bg, lang, photo);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       label(ctx, t, sw, lang);
-      var f = (1 - seg(t, 0, .6)) + seg(t, 25.3, 26);
+      inset(ctx, t, sw, photo2, lang);
+      var f = (1 - seg(t, 0, .6)) + seg(t, 29.3, 30);
       if (f > 0) { ctx.fillStyle = "rgba(6,18,48," + Math.min(1, f) + ")"; ctx.fillRect(0, 0, sw, sh); }
     }
     function loop(now) { if (!run) return; render((now - t0) / 1000); raf = requestAnimationFrame(loop); }
@@ -507,7 +533,7 @@
 
   function boot() {
     var cv = document.querySelector("canvas[data-build-film]"); if (!cv) return;
-    var film = create(cv, { lang: (document.documentElement.lang || "vi").slice(0, 2), photo: cv.dataset.photo });
+    var film = create(cv, { lang: (document.documentElement.lang || "vi").slice(0, 2), photo: cv.dataset.photo, photo2: cv.dataset.photo2 });
     film.render(0);
     if ("IntersectionObserver" in root) new IntersectionObserver(function (es) { es[0].isIntersecting ? film.start() : film.stop(); }).observe(cv);
     else film.start();
