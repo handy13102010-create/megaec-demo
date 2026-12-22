@@ -24,7 +24,7 @@ Chạy được trên GitHub Pages, hosting cPanel, Apache/Nginx hay bất kỳ 
 - **Thêm dự án:** chép một khối `{ ... }` trong `assets/js/data.js`, đổi `id`, tên, ảnh (tên tệp trong `assets/img/`, không cần đuôi `.webp`). `featured: true` để hiện ở trang chủ.
 - **Đổi số điện thoại / email / địa chỉ:** sửa `CONTACT` ở đầu `assets/js/main.js` và trang `lien-he.html`.
 - **Đổi menu:** sửa mảng `NAV` trong `assets/js/main.js`.
-- **Phim đầu trang chủ:** là phim dựng TBA 220kV Vĩnh Lộc (Bà Quẹo) từ bãi đất trống đến đóng điện, vẽ bằng code trong `assets/js/build-film.js` (lặp 30 giây, chữ tiếng Việt/Anh tự theo trang). Bản video quay sẵn của phim này: `assets/video/tba-vinh-loc.mp4` (1920×1080, dùng để đăng Facebook, Zalo, trình chiếu).
+- **Phim đầu trang chủ:** là phim dựng TBA 220kV Vĩnh Lộc (Bà Quẹo) từ bãi đất trống đến đóng điện, vẽ bằng code trong `assets/js/build-film.js` (lặp 33 giây, chữ tiếng Việt/Anh tự theo trang). Bản video quay sẵn của phim này: `assets/video/tba-vinh-loc.mp4` (1920×1080, dùng để đăng Facebook, Zalo, trình chiếu).
 - **Muốn dùng video quay thật thay cho phim vẽ:** trong `index.html` thay thẻ `<canvas class="build-film" …>` bằng
   `<video class="build-film" src="assets/video/ten-video.mp4" autoplay muted loop playsinline style="object-fit:cover"></video>`.
 

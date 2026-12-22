@@ -1,28 +1,28 @@
 /* MEGA EC – Phim dựng TBA 220kV Vĩnh Lộc (Bà Quẹo): từ bãi đất trống đến đóng điện.
-   Vẽ bằng canvas, lặp 30 giây. Không cần thư viện.
+   Vẽ bằng canvas, lặp 33 giây. Không cần thư viện.
    Trang dùng: <canvas data-build-film data-photo="assets/img/vinh-loc-1.webp"></canvas>
    Hàm MegaBuildFilm.create(canvas, {lang, photo, fixed}) trả về {render(t), start(), stop()}. */
 (function (root) {
   "use strict";
-  var W = 1920, H = 1080, TOTAL = 30;
+  var W = 1920, H = 1080, TOTAL = 33;
   var COLS = [1040, 1300, 1560, 1820], TOP = 390, MID = 520, BASE = 722, FY = 880;
   var TXT = {
     vi: {
-      tag: "TBA 220kV VĨNH LỘC · BÀ QUẸO", banner: "CHẤN HƯNG · MEGA EC", banner2: "CÔNG TRƯỜNG TBA 220kV VĨNH LỘC",
-      sign: "NHÀ ĐIỀU KHIỂN", progress: "Tiến độ",
+      tag: "TBA 220kV VĨNH LỘC · BÀ QUẸO", banner: "MEGA EC · ENGINEERING · CONSTRUCTION", banner2: "CÔNG TRƯỜNG TBA 220kV VĨNH LỘC",
+      sign: "NHÀ GIS 220/110kV", progress: "Tiến độ",
       stages: ["Hiện trạng: bãi đất trống (ảnh thực tế)", "Khảo sát, định vị mặt bằng", "Đào móng, đổ bê tông móng",
-        "Dựng cột và xà thép 220kV", "Lắp máy biến áp, xây nhà điều khiển", "Kéo dây, đấu nối thiết bị", "Đóng điện thành công", "Hoàn thành TBA 220kV Vĩnh Lộc"],
-      kc: "Lễ khởi công 02/04/2024 · ảnh thực tế", crew: "Đội thi công Chấn Hưng"
+        "Dựng cột và xà thép 220kV", "Lắp máy biến áp 220kV", "Xây nhà GIS, lắp thiết bị GIS", "Kéo dây, đấu nối thiết bị", "Đóng điện thành công", "Hoàn thành TBA 220kV Vĩnh Lộc"],
+      kc: "Lễ khởi công 02/04/2024 · ảnh thực tế", ec: "Ép cọc móng tại công trường · ảnh thực tế", crew: "Đội thi công MEGA EC"
     },
     en: {
-      tag: "220kV VINH LOC SUBSTATION · HCMC", banner: "CHAN HUNG · MEGA EC", banner2: "220kV VINH LOC SUBSTATION SITE",
-      sign: "CONTROL BUILDING", progress: "Progress",
+      tag: "220kV VINH LOC SUBSTATION · HCMC", banner: "MEGA EC · ENGINEERING · CONSTRUCTION", banner2: "220kV VINH LOC SUBSTATION SITE",
+      sign: "220/110kV GIS BUILDING", progress: "Progress",
       stages: ["Today: an empty gravel lot (real photo)", "Survey and setting-out", "Excavation and concrete footings",
-        "Erecting the 220kV steel gantries", "Transformer and control building", "Stringing and connecting equipment", "Energised", "220kV Vinh Loc substation completed"],
-      kc: "Groundbreaking, 2 April 2024 · real photo", crew: "Chan Hung site crew"
+        "Erecting the 220kV steel gantries", "Setting the 220kV transformer", "GIS building and GIS switchgear", "Stringing and connecting equipment", "Energised", "220kV Vinh Loc substation completed"],
+      kc: "Groundbreaking, 2 April 2024 · real photo", ec: "Pile driving on site · real photo", crew: "MEGA EC site crew"
     }
   };
-  var ST = [0, 3, 6, 10, 14.5, 18.6, 21.6, 24.2];
+  var ST = [0, 3, 6, 10, 14.5, 17.6, 21.6, 24.6, 27.2];
 
   function cl(v, a, b) { return v < a ? a : v > b ? b : v; }
   function seg(t, a, b) { return cl((t - a) / (b - a), 0, 1); }
@@ -37,7 +37,7 @@
   }
   function line(c, x1, y1, x2, y2) { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); }
 
-  var STEEL = "#6f7d8f", STEEL_D = "#556273", AMBER = [246, 178, 40], SUIT = "#c6ccd2", SUIT_D = "#a3abb4", TRIM = "#1d5fd0";
+  var STEEL = "#6f7d8f", STEEL_D = "#556273", AMBER = [246, 178, 40], SUIT = "#1d3266", SUIT_D = "#152650", TRIM = "#2a7bff";
 
   /* ---------- static background (city, fence, gravel) ---------- */
   function buildBg(scale) {
@@ -121,15 +121,15 @@
   // conductor spans: x1,y1,x2,y2,sag,start
   var WIRES = [], DROPS = [];
   (function () {
-    var t0 = 18.7, n = 0;
+    var t0 = 21.7, n = 0;
     function add(x1, y1, x2, y2, sag, ph) { for (var p = 0; p < ph; p++) WIRES.push([x1, y1 + p * 9, x2, y2 + p * 9, sag, t0 + (n++) * .11]); }
     add(-60, 330, COLS[0], TOP + 42, 46, 3);
     for (var j = 0; j < 3; j++) add(COLS[j], TOP + 42, COLS[j + 1], TOP + 42, 30, 3);
     add(COLS[3], TOP + 42, 1990, 318, 26, 3);
     for (j = 0; j < 3; j++) add(COLS[j], MID + 36, COLS[j + 1], MID + 36, 12, 2);
-    for (j = 0; j < 4; j++) WIRES.push([j ? COLS[j - 1] : -60, j ? TOP - 56 : 270, COLS[j], TOP - 56, 12, 18.5 + j * .1]);
-    WIRES.push([COLS[3], TOP - 56, 1990, 262, 10, 18.9]);
-    [1245, 1300, 1355].forEach(function (x, i) { DROPS.push([1270 + i * 30, MID + 36, x, 616, 16, 20.2 + i * .15]); });
+    for (j = 0; j < 4; j++) WIRES.push([j ? COLS[j - 1] : -60, j ? TOP - 56 : 270, COLS[j], TOP - 56, 12, 21.5 + j * .1]);
+    WIRES.push([COLS[3], TOP - 56, 1990, 262, 10, 21.9]);
+    [1245, 1300, 1355].forEach(function (x, i) { DROPS.push([1270 + i * 30, MID + 36, x, 616, 16, 23.2 + i * .15]); });
   })();
 
   function pad(c, x, k, w) {
@@ -165,28 +165,43 @@
       c.fillStyle = "#c9ced4"; c.fillRect(cx + dx - 3, by - 156 - hgt, 6, 10);
     });
   }
+  function gisUnit(c, x, base, a) { // one GIS bay: breaker tank, bus tubes, local control cabinet
+    c.globalAlpha = a;
+    c.fillStyle = "#9aa6b3"; rr(c, x, base - 96, 18, 96, 8); c.fill();
+    c.fillStyle = "#b9c3cd"; rr(c, x + 3, base - 92, 5, 88, 2); c.fill();
+    c.fillStyle = "#8a96a3"; c.fillRect(x - 6, base - 112, 30, 12); c.fillRect(x + 7, base - 124, 4, 14);
+    c.fillStyle = "#c9a227"; c.fillRect(x + 4, base - 60, 10, 5);
+    c.fillStyle = "#e6eaee"; c.fillRect(x + 22, base - 54, 14, 54); c.fillStyle = "#2fbf71"; c.fillRect(x + 26, base - 46, 3, 3);
+    c.globalAlpha = 1;
+  }
   function house(c, t, lang) {
-    var k = ez(seg(t, 15.2, 17.9)); if (k <= 0) return;
-    var x0 = 1612, x1 = 1888, top = FY - 14 - 145 * k;
-    if (t < 18.8) { // scaffold
+    var k = ez(seg(t, 17.7, 19.3)); if (k <= 0) return;
+    var x0 = 1604, x1 = 1896, base = FY - 14, hgt = 200, top = base - hgt * k, bay = 1772;
+    if (t < 21.2) { // scaffold
       c.strokeStyle = "rgba(90,100,112,.8)"; c.lineWidth = 2;
-      for (var sx = x0 - 10; sx <= x1 + 12; sx += 46) line(c, sx, FY - 10, sx, FY - 175);
-      for (var sy = FY - 30; sy > FY - 180; sy -= 36) line(c, x0 - 12, sy, x1 + 12, sy);
+      for (var sx = x0 - 10; sx <= x1 + 12; sx += 49) line(c, sx, base + 4, sx, base - hgt - 26);
+      for (var sy = base - 24; sy > base - hgt - 30; sy -= 38) line(c, x0 - 12, sy, x1 + 12, sy);
     }
-    c.fillStyle = "#eef1f5"; c.fillRect(x0, top, x1 - x0, FY - 14 - top);
-    if (k < 1) { c.fillStyle = "rgba(150,140,130,.25)"; for (var by = FY - 20; by > top; by -= 10) c.fillRect(x0, by, x1 - x0, 1.5); }
-    c.fillStyle = "#1450e6"; if (k > .55) c.fillRect(x0, FY - 120, x1 - x0, 7);
-    if (k > .7) {
-      c.fillStyle = "#5d7690"; for (var i = 0; i < 4; i++) c.fillRect(x0 + 22 + i * 56, FY - 98, 40, 32);
-      c.fillStyle = "#4b5d70"; c.fillRect(x1 - 52, FY - 74, 34, 60);
+    // GIS hall (left, tall open bay while the switchgear goes in) and two-storey block (right)
+    c.fillStyle = "#3a4a5c"; c.fillRect(x0, top, bay - x0, base - top);
+    c.fillStyle = "#eef1f5"; c.fillRect(bay, top, x1 - bay, base - top); c.fillRect(x0, top, 8, base - top);
+    if (k < 1) { c.fillStyle = "rgba(150,140,130,.25)"; for (var by = base - 6; by > top; by -= 10) c.fillRect(bay, by, x1 - bay, 1.5); }
+    if (k >= 1) {
+      c.fillStyle = "#8f9aa6"; c.fillRect(x0 + 8, base - hgt + 18, bay - x0 - 8, 5); // overhead crane rail
+      for (var i = 0; i < 4; i++) gisUnit(c, x0 + 20 + i * 38 + (1 - seg(t, 19.0 + i * .4, 19.5 + i * .4)) * 50, base, seg(t, 19.0 + i * .4, 19.5 + i * .4));
+      var gl = seg(t, 20.6, 21.1); // glazing closes the hall
+      if (gl > 0) { c.fillStyle = "rgba(150,195,235," + .42 * gl + ")"; c.fillRect(x0 + 8, top, bay - x0 - 8, base - top); c.fillStyle = "rgba(255,255,255," + .5 * gl + ")"; for (var m = x0 + 40; m < bay; m += 40) c.fillRect(m, top, 2, base - top); }
+      c.fillStyle = "#5d7690"; for (var w = 0; w < 2; w++) { c.fillRect(bay + 18 + w * 48, base - 160, 36, 26); c.fillRect(bay + 18 + w * 48, base - 100, 36, 26); }
+      c.fillStyle = "#4b5d70"; c.fillRect(x1 - 30, base - 62, 24, 62);
+      c.fillStyle = "#1450e6"; c.fillRect(bay, base - 122, x1 - bay, 7);
     }
-    var rk = seg(t, 17.9, 18.4);
-    if (rk > 0) { c.fillStyle = rgb([16, 42, 96], rk); c.fillRect(x0 - 12, FY - 172, x1 - x0 + 24, 14); }
-    var sk = seg(t, 18.3, 18.8);
+    var rk = seg(t, 20.4, 20.9);
+    if (rk > 0) { c.fillStyle = rgb([16, 42, 96], rk); c.fillRect(x0 - 12, base - hgt - 14, x1 - x0 + 24, 16); }
+    var sk = seg(t, 20.8, 21.3);
     if (sk > 0) {
-      c.fillStyle = rgb([6, 18, 48], sk); c.fillRect(x0 + 30, FY - 150, 200, 22);
-      c.fillStyle = rgb([255, 255, 255], sk); c.font = "700 12px 'Be Vietnam Pro', sans-serif"; c.textAlign = "center";
-      c.fillText(TXT[lang].sign, x0 + 130, FY - 135);
+      c.fillStyle = rgb([6, 18, 48], sk); c.fillRect(x0 + 16, base - hgt + 28, 150, 22);
+      c.fillStyle = rgb([255, 255, 255], sk); c.font = "700 11px 'Be Vietnam Pro', sans-serif"; c.textAlign = "center";
+      c.fillText(TXT[lang].sign, x0 + 91, base - hgt + 43);
     }
   }
   function crane(c, dx, hook, load) {
@@ -249,9 +264,9 @@
     c.fillStyle = "#2a2f36"; c.fillRect(-7 + sw * 10, -5, 10, 5); c.fillRect(-1 - sw * 10, -5, 10, 5);
     c.fillStyle = SUIT; rr(c, -10, -56, 20, 30, 6); c.fill(); c.strokeStyle = "rgba(40,52,66,.55)"; c.lineWidth = 1; c.stroke();
     c.fillStyle = TRIM; c.fillRect(-10, -55, 20, 5); c.fillRect(-10, -29, 20, 3);
-    c.fillStyle = "#eef3f6"; c.fillRect(-10, -38, 20, 2);
+    c.fillStyle = "#e9eef2"; c.fillRect(-10, -38, 20, 2.5); c.fillRect(-10, -33, 20, 1.5);
     if (face < 0) { c.save(); c.scale(-1, 1); }
-    c.fillStyle = TRIM; c.fillRect(1, -48, 8, 7); c.fillStyle = "#fff"; c.font = "800 5px sans-serif"; c.textAlign = "center"; c.fillText("CH", 5, -42.6);
+    c.fillStyle = TRIM; c.fillRect(1, -48, 8, 7); c.fillStyle = "#fff"; c.font = "800 5px sans-serif"; c.textAlign = "center"; c.fillText("M", 5, -42.6);
     if (face < 0) c.restore();
     c.strokeStyle = SUIT; c.lineWidth = 6;
     var arms;
@@ -263,8 +278,8 @@
     else if (mode === "survey") arms = [[-6, -32], [18, -54]];
     else if (mode === "flag") { arms = [[-6, -32], [12, -60]];
       c.save(); c.strokeStyle = "#7a838e"; c.lineWidth = 2; line(c, 12, -40, 12, -122);
-      var fw = Math.sin(ph * 1.2) * 3; c.fillStyle = TRIM; c.beginPath(); c.moveTo(12, -122); c.quadraticCurveTo(34, -126 + fw, 56, -120); c.lineTo(56, -92); c.quadraticCurveTo(34, -98 - fw, 12, -94); c.closePath(); c.fill();
-      c.fillStyle = "#fff"; c.font = "800 14px sans-serif"; c.textAlign = "center"; c.fillText("CH", 34, -102); c.restore(); }
+      var fw = Math.sin(ph * 1.2) * 3; c.fillStyle = TRIM; c.beginPath(); c.moveTo(12, -122); c.quadraticCurveTo(44, -126 + fw, 76, -120); c.lineTo(76, -92); c.quadraticCurveTo(44, -98 - fw, 12, -94); c.closePath(); c.fill();
+      c.fillStyle = "#fff"; c.font = "800 12px sans-serif"; c.textAlign = "center"; c.fillText("MEGA EC", 44, -103); c.restore(); }
     else arms = [[-6, -32], [6, -32]];
     line(c, -4, -50, arms[0][0], arms[0][1]); line(c, 4, -50, arms[1][0], arms[1][1]);
     c.fillStyle = TRIM; c.beginPath(); c.arc(arms[0][0], arms[0][1], 2.6, 0, 7); c.arc(arms[1][0], arms[1][1], 2.6, 0, 7); c.fill();
@@ -276,14 +291,14 @@
   }
   // worker tracks: [t, x, y, mode]; walking between keyframes whose positions differ
   var CREW = [
-    [[3.0, 1990, 930, "walk"], [4.4, 1150, 930, "survey"], [6.2, 1150, 930, "stand"], [7.0, 1010, 955, "work"], [10.6, 1010, 955, "stand"], [11.3, 1190, 950, "signal"], [15.2, 1190, 950, "stand"], [16.0, 1080, 975, "work"], [19.4, 1080, 975, "stand"], [21.7, 1070, 1052, "stand"], [24.9, 1070, 1052, "wave"]],
-    [[3.2, 1990, 905, "walk"], [4.9, 1320, 905, "work"], [5.6, 1320, 905, "stand"], [6.2, 1560, 905, "work"], [7.5, 1560, 905, "stand"], [8.3, 1450, 922, "work"], [15.0, 1450, 922, "stand"], [15.8, 1650, 925, "work"], [19.0, 1650, 925, "stand"], [21.8, 1280, 1052, "flag"]],
-    [[3.5, 1990, 912, "walk"], [5.2, 1720, 912, "work"], [9.0, 1720, 912, "stand"], [9.8, 1795, 928, "work"], [19.2, 1795, 928, "stand"], [21.9, 1350, 1052, "stand"], [25.1, 1350, 1052, "wave"]],
-    [[10.2, 1990, 945, "walk"], [12.2, 1060, 945, "work"], [14.6, 1060, 945, "stand"], [15.3, 1150, 962, "work"], [19.6, 1150, 962, "stand"], [21.8, 1140, 1052, "stand"], [25.0, 1140, 1052, "wave"]],
-    [[10.5, 1990, 958, "walk"], [12.4, 1575, 958, "work"], [15.0, 1575, 958, "stand"], [15.6, 1548, 936, "signal"], [19.6, 1548, 936, "stand"], [22.0, 1420, 1052, "stand"], [24.9, 1420, 1052, "wave"]],
-    [[21.4, 1990, 1004, "walk"], [23.4, 1490, 1052, "stand"], [25.2, 1490, 1052, "wave"]],
-    [[21.6, 1990, 1004, "walk"], [24.0, 1210, 1052, "stand"], [25.0, 1210, 1052, "wave"]],
-    [[21.2, 1990, 1004, "walk"], [23.8, 1000, 1052, "stand"], [25.3, 1000, 1052, "wave"]]
+    [[3.0, 1990, 930, "walk"], [4.4, 1150, 930, "survey"], [6.2, 1150, 930, "stand"], [7.0, 1010, 955, "work"], [10.6, 1010, 955, "stand"], [11.3, 1190, 950, "signal"], [15.2, 1190, 950, "stand"], [16.0, 1080, 975, "work"], [22.4, 1080, 975, "stand"], [24.7, 1070, 1052, "stand"], [27.9, 1070, 1052, "wave"]],
+    [[3.2, 1990, 905, "walk"], [4.9, 1320, 905, "work"], [5.6, 1320, 905, "stand"], [6.2, 1560, 905, "work"], [7.5, 1560, 905, "stand"], [8.3, 1450, 922, "work"], [15.0, 1450, 922, "stand"], [15.8, 1650, 925, "work"], [22.0, 1650, 925, "stand"], [24.8, 1280, 1052, "flag"]],
+    [[3.5, 1990, 912, "walk"], [5.2, 1720, 912, "work"], [9.0, 1720, 912, "stand"], [9.8, 1795, 928, "work"], [22.2, 1795, 928, "stand"], [24.9, 1350, 1052, "stand"], [28.1, 1350, 1052, "wave"]],
+    [[10.2, 1990, 945, "walk"], [12.2, 1060, 945, "work"], [14.6, 1060, 945, "stand"], [15.3, 1150, 962, "work"], [22.6, 1150, 962, "stand"], [24.8, 1140, 1052, "stand"], [28.0, 1140, 1052, "wave"]],
+    [[10.5, 1990, 958, "walk"], [12.4, 1575, 958, "work"], [15.0, 1575, 958, "stand"], [15.6, 1548, 936, "signal"], [22.6, 1548, 936, "stand"], [25.0, 1420, 1052, "stand"], [27.9, 1420, 1052, "wave"]],
+    [[24.4, 1990, 1004, "walk"], [26.4, 1490, 1052, "stand"], [28.2, 1490, 1052, "wave"]],
+    [[24.6, 1990, 1004, "walk"], [27.0, 1210, 1052, "stand"], [28.0, 1210, 1052, "wave"]],
+    [[24.2, 1990, 1004, "walk"], [26.8, 1000, 1052, "stand"], [28.3, 1000, 1052, "wave"]]
   ];
   function crewAt(K, t) {
     if (t < K[0][0]) return null;
@@ -336,9 +351,11 @@
   /* ---------- frame ---------- */
   var CAM = { x: 520, y: 293, k: W / 1400 }; // frame the site, not the whole street
   function scene(c, t, bg, lang, photo) {
-    var n = 0, i, j, k, z = 1 + .15 * ez(seg(t, 24.2, 28));
+    var n = 0, i, j, k, z = 1 + .15 * ez(seg(t, 27.2, 31));
     c.save(); c.scale(CAM.k, CAM.k); c.translate(-CAM.x, -CAM.y);
     c.translate(1245, 1078); c.scale(z, z); c.translate(-1245, -1078);
+    var gz = 1 + .22 * ez(seg(t, 17.8, 18.8)) * (1 - ez(seg(t, 21.0, 22.0))); // lean in on the GIS building
+    c.translate(1900, 900); c.scale(gz, gz); c.translate(-1900, -900);
     var g = c.createLinearGradient(0, 0, 0, 700);
     g.addColorStop(0, rgb(mixc([92, 156, 218], [22, 40, 92], n))); g.addColorStop(1, rgb(mixc([212, 230, 244], [240, 150, 104], n)));
     c.fillStyle = g; c.fillRect(0, 0, W, 702);
@@ -349,7 +366,7 @@
     }
     c.drawImage(bg, 0, 0, W, H);
     // banner on the fence
-    c.fillStyle = "#061230"; c.fillRect(1060, 650, 520, 44); c.fillStyle = "#d42a26"; c.fillRect(1060, 650, 10, 44);
+    c.fillStyle = "#061230"; c.fillRect(1060, 650, 520, 44); c.fillStyle = "#1450e6"; c.fillRect(1060, 650, 10, 44);
     c.fillStyle = "#fff"; c.textAlign = "left"; c.font = "800 15px 'Be Vietnam Pro', sans-serif"; c.fillText(TXT[lang].banner, 1084, 668);
     c.fillStyle = "#9fd6ff"; c.font = "600 12px 'Be Vietnam Pro', sans-serif"; c.fillText(TXT[lang].banner2, 1084, 686);
     // tall mast (as in the photo)
@@ -390,13 +407,13 @@
       var ma = seg(t, 12.6 + j * .5, 13.2 + j * .5); if (ma > 0) { c.globalAlpha = ma; beam(c, sp2[0], sp2[1], MID, 16); c.globalAlpha = 1; }
     }
     if (cs0.carry && cs0.carry.kind === "beam") beam(c, cs0.carry.x1, cs0.carry.x2, cs0.carry.y, 20);
-    var ins = seg(t, 18.4, 18.8);
+    var ins = seg(t, 21.4, 21.8);
     if (ins > 0) { c.globalAlpha = ins; COLS.forEach(function (x) { for (var p = 0; p < 3; p++) insulator(c, x + (p - 1) * 7, TOP + 20, 5, 1); insulator(c, x, MID + 16, 4, .9); }); c.globalAlpha = 1; }
     c.strokeStyle = "#3f4752"; c.lineWidth = 2;
     WIRES.forEach(function (w) { wire(c, w, ez(seg(t, w[5], w[5] + .7))); });
     DROPS.forEach(function (w) { wire(c, w, ez(seg(t, w[5], w[5] + .5))); });
     // elevated linemen
-    var la = seg(t, 18.5, 18.9) * (1 - seg(t, 21.0, 21.4));
+    var la = seg(t, 21.5, 21.9) * (1 - seg(t, 24.0, 24.4));
     if (la > 0) { c.globalAlpha = la; worker(c, COLS[1] + 60, TOP, .62, t * 6, "work", 1); worker(c, COLS[2] - 60, TOP, .62, t * 6 + 2, "work", -1); c.globalAlpha = 1; }
     // front row
     slab(c, 1170, 1430, FY, 20, ez(seg(t, 9.2, 9.8)));
@@ -431,19 +448,19 @@
 
     // energised (daylight)
     var glow = function (x, y, r, col, a) { var gg = c.createRadialGradient(x, y, 0, x, y, r); gg.addColorStop(0, rgb(col, a)); gg.addColorStop(1, rgb(col, 0)); c.fillStyle = gg; c.fillRect(x - r, y - r, r * 2, r * 2); };
-    var e = seg(t, 22.3, 22.9);
+    var e = seg(t, 25.3, 25.9);
     if (e > 0) {
       c.strokeStyle = "rgba(60,170,255," + .6 * e + ")"; c.lineWidth = 2.6;
       WIRES.concat(DROPS).forEach(function (w) { wire(c, w, 1); });
       WIRES.forEach(function (w, m) {
-        var u = ((t - 22.3) * .55 + m * .17) % 1, pp = wirePts(w[0], w[1], w[2], w[3], w[4], u);
+        var u = ((t - 25.3) * .55 + m * .17) % 1, pp = wirePts(w[0], w[1], w[2], w[3], w[4], u);
         glow(pp[0], pp[1], 10, [90, 200, 255], .9 * e);
       });
       glow(1300, 790, 200, [90, 190, 255], .16 * e);
       c.fillStyle = "#18d36b"; c.beginPath(); c.arc(1372, FY - 120, 4, 0, 7); c.fill();
-      c.fillStyle = rgb([255, 214, 120], .7 * e); for (i = 0; i < 4; i++) c.fillRect(1634 + i * 56, FY - 98, 40, 32);
+      c.fillStyle = rgb([255, 214, 120], .7 * e); for (i = 0; i < 4; i++) c.fillRect(1790 + (i % 2) * 48, FY - 14 - (i > 1 ? 100 : 160), 36, 26);
     }
-    var fl = seg(t, 22.2, 22.35) * (1 - seg(t, 22.35, 23.1)); if (fl > 0) { c.fillStyle = "rgba(220,240,255," + .45 * fl + ")"; c.fillRect(0, 0, W, H); }
+    var fl = seg(t, 25.2, 25.35) * (1 - seg(t, 25.35, 26.1)); if (fl > 0) { c.fillStyle = "rgba(220,240,255," + .45 * fl + ")"; c.fillRect(0, 0, W, H); }
     c.restore();
     // opening: the real site photo
     var pa = 1 - seg(t, 2.4, 3.4);
@@ -456,10 +473,10 @@
   function label(c, t, sw, lang) {
     var L = TXT[lang], sc = cl(sw / 1440, .62, 1.2), si = 0;
     for (var i = 0; i < ST.length; i++) if (t >= ST[i]) si = i;
-    var a = seg(t, ST[si], ST[si] + .45) * (1 - seg(t, 29.2, 29.7)), x = sw - Math.round((sw < 600 ? 28 : 40) * sc), y = Math.round(sw < 600 ? 104 : 116 + 10 * sc);
-    var pr = Math.round(seg(t, 3, 21.6) * 100);
+    var a = seg(t, ST[si], ST[si] + .45) * (1 - seg(t, 32.2, 32.7)), x = sw - Math.round((sw < 600 ? 28 : 40) * sc), y = Math.round(sw < 600 ? 104 : 116 + 10 * sc);
+    var pr = Math.round(seg(t, 3, 24.6) * 100);
     c.save(); c.textAlign = "right"; c.shadowColor = "rgba(0,0,0,.55)"; c.shadowBlur = 14;
-    c.globalAlpha = seg(t, .3, .9) * (1 - seg(t, 29.2, 29.7));
+    c.globalAlpha = seg(t, .3, .9) * (1 - seg(t, 32.2, 32.7));
     c.fillStyle = "#bfe4ff"; c.font = "700 " + Math.round(13 * sc) + "px 'Be Vietnam Pro', sans-serif";
     if ("letterSpacing" in c) c.letterSpacing = Math.round(2 * sc) + "px";
     c.fillText(L.tag, x, y);
@@ -467,7 +484,7 @@
     c.globalAlpha = a; c.fillStyle = "#fff"; var fs = Math.round(26 * sc); c.font = "700 " + fs + "px 'Be Vietnam Pro', sans-serif";
     var tw = c.measureText(L.stages[si]).width, room = sw - 2 * (sw - x); if (tw > room) { fs = Math.floor(fs * room / tw); c.font = "700 " + fs + "px 'Be Vietnam Pro', sans-serif"; }
     c.fillText(L.stages[si], x, y + Math.round(36 * sc) + (1 - a) * 8);
-    c.globalAlpha = seg(t, .3, .9) * (1 - seg(t, 29.2, 29.7)); c.shadowBlur = 0;
+    c.globalAlpha = seg(t, .3, .9) * (1 - seg(t, 32.2, 32.7)); c.shadowBlur = 0;
     var bw = Math.round(260 * sc), by = y + Math.round(56 * sc);
     c.fillStyle = "rgba(255,255,255,.3)"; c.fillRect(x - bw, by, bw, 3);
     c.fillStyle = "#ffb020"; c.fillRect(x - bw, by, bw * pr / 100, 3);
@@ -477,15 +494,15 @@
   }
 
   // real photo of the 220kV Vinh Loc groundbreaking, shown as a card
-  function inset(c, t, sw, img, lang) {
-    var a = seg(t, 3.3, 3.8) * (1 - seg(t, 6.6, 7.1));
+  function inset(c, t, sw, img, lang, cap, t1, t2) {
+    var a = seg(t, t1, t1 + .5) * (1 - seg(t, t2 - .5, t2));
     if (a <= 0 || sw < 900 || !img || !img.complete || !img.naturalWidth) return;
     var sc = cl(sw / 1440, .8, 1.25), w = Math.round(300 * sc), h = Math.round(w * img.naturalHeight / img.naturalWidth), x = sw - Math.round(40 * sc) - w, y = Math.round(220 * sc);
     c.save(); c.globalAlpha = a; c.translate(x + w / 2, y + h / 2 + (1 - a) * 14); c.rotate(-.025);
     c.shadowColor = "rgba(0,0,0,.45)"; c.shadowBlur = 24; c.fillStyle = "#fff"; c.fillRect(-w / 2 - 8, -h / 2 - 8, w + 16, h + 44);
     c.shadowBlur = 0; c.drawImage(img, -w / 2, -h / 2, w, h);
     c.fillStyle = "#061230"; c.font = "700 " + Math.round(12 * sc) + "px 'Be Vietnam Pro', sans-serif"; c.textAlign = "left";
-    c.fillText(TXT[lang].kc, -w / 2, h / 2 + 24);
+    c.fillText(TXT[lang][cap], -w / 2, h / 2 + 24);
     c.restore();
   }
 
@@ -494,6 +511,7 @@
     var lang = opts.lang === "en" ? "en" : "vi", ctx = canvas.getContext("2d"), bg = null, bgScale = 0, photo = null, raf = 0, t0 = 0, run = false;
     if (opts.photo) { photo = new Image(); photo.src = opts.photo; }
     var photo2 = null; if (opts.photo2) { photo2 = new Image(); photo2.src = opts.photo2; }
+    var photo3 = null; if (opts.photo3) { photo3 = new Image(); photo3.src = opts.photo3; }
     var sw = W, sh = H, dpr = 1, s = 1, ox = 0, oy = 0;
     function fit() {
       if (opts.fixed) { sw = canvas.width; sh = canvas.height; dpr = 1; }
@@ -517,8 +535,8 @@
       scene(ctx, t, bg, lang, photo);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       label(ctx, t, sw, lang);
-      inset(ctx, t, sw, photo2, lang);
-      var f = (1 - seg(t, 0, .6)) + seg(t, 29.3, 30);
+      inset(ctx, t, sw, photo2, lang, "kc", 3.3, 6.4); inset(ctx, t, sw, photo3, lang, "ec", 6.8, 9.9);
+      var f = (1 - seg(t, 0, .6)) + seg(t, 32.3, 33);
       if (f > 0) { ctx.fillStyle = "rgba(6,18,48," + Math.min(1, f) + ")"; ctx.fillRect(0, 0, sw, sh); }
     }
     function loop(now) { if (!run) return; render((now - t0) / 1000); raf = requestAnimationFrame(loop); }
@@ -533,7 +551,7 @@
 
   function boot() {
     var cv = document.querySelector("canvas[data-build-film]"); if (!cv) return;
-    var film = create(cv, { lang: (document.documentElement.lang || "vi").slice(0, 2), photo: cv.dataset.photo, photo2: cv.dataset.photo2 });
+    var film = create(cv, { lang: (document.documentElement.lang || "vi").slice(0, 2), photo: cv.dataset.photo, photo2: cv.dataset.photo2, photo3: cv.dataset.photo3 });
     film.render(0);
     if ("IntersectionObserver" in root) new IntersectionObserver(function (es) { es[0].isIntersecting ? film.start() : film.stop(); }).observe(cv);
     else film.start();
