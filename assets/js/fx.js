@@ -67,71 +67,64 @@
   var pbg = $(".page-hero img.bg");
   if (pbg && !reduce) scrollers.push(function () { var y = window.scrollY; if (y < innerHeight) pbg.style.transform = "translateY(" + y * .3 + "px) scale(1.08)"; });
 
-  /* ---------- Băng chuyền dự án 3D: tự chạy, bấm mũi tên, vuốt hoặc kéo (không giữ trang khi cuộn) ---------- */
+  /* ---------- Vòng dự án 3D (cách xem như website Chấn Hưng): tự xoay chậm, kéo để xoay,
+     cuộn qua thì xoay thêm 90°; đoạn cuộn ngắn để không bị "dính" ---------- */
   var orbit = $("[data-orbit]");
   if (orbit && M.P) {
-    var list = M.P.filter(function (p) { return p.featured; }).slice(0, 8);
-    var ring = $(".orbit-ring", orbit), N = list.length, DUR = 5000;
+    var feat = M.P.filter(function (p) { return p.featured; });
+    var list = feat.concat(M.P.filter(function (p) { return !p.featured && p.field === "dien"; })).slice(0, 8);
+    var ring = $(".orbit-ring", orbit), stage = $(".orbit-stage", orbit), N = list.length, step = 360 / N;
     ring.innerHTML = list.map(function (p, k) {
-      return '<button class="orbit-card" data-k="' + k + '" aria-label="' + esc(p.title) + '"><img src="' + M.img(p.images[0]) + '" alt="" loading="lazy" draggable="false"><span>' + esc(p.location || "") + (p.year ? " · " + esc(p.year) : "") + "</span></button>";
+      return '<button class="orbit-card" data-k="' + k + '" style="--i:' + k + '" aria-label="' + esc(p.title) + '"><img src="' + M.img(p.images[0]) + '" alt="" loading="lazy" draggable="false"><span>' + esc(p.location || "") + (p.year ? " · " + esc(p.year) : "") + "</span></button>";
     }).join("");
     var cards = $$(".orbit-card", ring), dots = $(".orbit-dots", orbit);
     dots.innerHTML = list.map(function (p, k) { return '<button aria-label="' + esc(p.title) + '" data-k="' + k + '">' + String(k + 1).padStart(2, "0") + "</button>"; }).join("");
-    orbit.style.setProperty("--dur", DUR / 1000 + "s");
     var tTitle = $(".orbit-title", orbit), tText = $(".orbit-text", orbit), tKick = $(".orbit-kicker", orbit), tNum = $(".orbit-num", orbit), tLink = $(".orbit-link", orbit);
-    var cur = 0, timer = null, visible = false, hover = false;
-    function layout() {
-      var mobile = innerWidth < 920;
-      cards.forEach(function (c, k) {
-        var d = ((k - cur) % N + N) % N; if (d > N / 2) d -= N;
-        var ad = Math.abs(d), show = ad <= 2;
-        c.style.transform = "translateX(" + d * (mobile ? 46 : 58) + "%) translateZ(" + (-ad * 220) + "px) rotateY(" + (-Math.sign(d) * Math.min(ad, 2) * 28) + "deg)";
-        c.style.opacity = show ? (ad === 0 ? 1 : ad === 1 ? .55 : .2) : 0;
-        c.style.filter = ad ? "brightness(.6)" : "none";
-        c.style.zIndex = 10 - ad;
-        c.style.pointerEvents = show ? "auto" : "none";
-        c.classList.toggle("front", ad === 0);
-        c.tabIndex = ad === 0 ? 0 : -1;
-      });
-      var p = list[cur], box = $(".orbit-copy-in", orbit);
+    var angle = 0, active = -1, visible = false, drag = null, moved = false, tween = null, last = 0, rot = 0;
+    function radius() { var w = cards[0].offsetWidth || 300; return Math.round(w / (2 * Math.tan(Math.PI / N)) * 1.12); }
+    function setVars() { ring.style.setProperty("--step", step + "deg"); ring.style.setProperty("--R", radius() + "px"); }
+    function scrollPart() { var b = orbit.getBoundingClientRect(); return clamp(-b.top / Math.max(1, b.height - innerHeight), 0, 1) * 90; }
+    function show(k) {
+      if (k === active) return; active = k; var p = list[k], box = $(".orbit-copy-in", orbit);
       box.classList.remove("swap"); void box.offsetWidth; box.classList.add("swap");
       tKick.textContent = (M.L.field[p.field] || "") + " / " + (M.L.type[p.type] || "");
       tTitle.textContent = p.title; tText.textContent = p.overview;
-      tNum.textContent = String(cur + 1).padStart(2, "0") + " / " + String(N).padStart(2, "0");
-      $$("button", dots).forEach(function (b, j) { b.classList.remove("on"); void b.offsetWidth; b.classList.toggle("on", j === cur); });
+      tNum.textContent = String(k + 1).padStart(2, "0") + " / " + String(N).padStart(2, "0");
+      $$("button", dots).forEach(function (b, j) { b.classList.toggle("on", j === k); });
+      cards.forEach(function (c, j) { c.classList.toggle("front", j === k); c.tabIndex = j === k ? 0 : -1; });
     }
-    function go(k) { cur = ((k % N) + N) % N; layout(); restart(); }
-    function restart() {
-      clearTimeout(timer);
-      var run = visible && !hover && !reduce;
-      orbit.classList.toggle("paused", !run);
-      if (run) timer = setTimeout(function () { go(cur + 1); }, DUR);
+    function paint() {
+      rot = angle - scrollPart();
+      ring.style.transform = "rotateX(-10deg) rotateY(" + rot + "deg)";
+      show(((Math.round(-rot / step) % N) + N) % N);
     }
-    ring.addEventListener("click", function (e) {
-      if (moved) return;
-      var c = e.target.closest(".orbit-card"); if (!c) return;
-      var k = +c.dataset.k; if (k === cur) M.open(list[k].id); else go(k);
+    function frame(t) {
+      if (!visible) return;
+      var dt = Math.min(t - last, 80); last = t;
+      if (tween) {
+        var k = clamp((t - tween.t0) / 900, 0, 1), e = 1 - Math.pow(1 - k, 3);
+        angle = tween.from + (tween.to - tween.from) * e; if (k >= 1) tween = null;
+      } else if (!drag && !reduce) angle -= dt * .004;
+      paint(); requestAnimationFrame(frame);
+    }
+    function goTo(k) {
+      var target = -k * step, diff = ((target - rot) % 360 + 540) % 360 - 180;
+      tween = { from: angle, to: angle + diff, t0: performance.now() };
+    }
+    stage.addEventListener("pointerdown", function (e) { drag = { x: e.clientX, a: angle }; moved = false; tween = null; stage.classList.add("drag"); });
+    window.addEventListener("pointermove", function (e) { if (!drag) return; var dx = e.clientX - drag.x; if (Math.abs(dx) > 6) moved = true; angle = drag.a + dx * .3; });
+    window.addEventListener("pointerup", function () { if (drag) { drag = null; stage.classList.remove("drag"); } });
+    stage.addEventListener("click", function (e) {
+      if (moved) return; var c = e.target.closest(".orbit-card"); if (!c) return;
+      var k = +c.dataset.k; if (k === active) M.open(list[k].id); else goTo(k);
     });
-    tLink.addEventListener("click", function () { M.open(list[cur].id); });
-    dots.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) go(+b.dataset.k); });
-    $(".orbit-prev", orbit).addEventListener("click", function () { go(cur - 1); });
-    $(".orbit-next", orbit).addEventListener("click", function () { go(cur + 1); });
-    orbit.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") go(cur - 1); if (e.key === "ArrowRight") go(cur + 1); });
-    var stage = $(".orbit-stage", orbit);
-    stage.addEventListener("mouseenter", function () { hover = true; restart(); });
-    stage.addEventListener("mouseleave", function () { hover = false; restart(); });
-    var x0 = null, moved = false;
-    stage.addEventListener("pointerdown", function (e) { x0 = e.clientX; moved = false; });
-    stage.addEventListener("pointermove", function (e) { if (x0 !== null && Math.abs(e.clientX - x0) > 12) moved = true; });
-    stage.addEventListener("pointerup", function (e) {
-      if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
-      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
-      setTimeout(function () { moved = false; }, 0);
-    });
-    stage.addEventListener("pointercancel", function () { x0 = null; });
-    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; restart(); }, { threshold: .35 }).observe(orbit);
-    window.addEventListener("resize", layout);
-    layout();
+    tLink.addEventListener("click", function () { M.open(list[active].id); });
+    dots.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) goTo(+b.dataset.k); });
+    new IntersectionObserver(function (es) {
+      var v = es[0].isIntersecting; if (v && !visible) { visible = true; last = performance.now(); requestAnimationFrame(frame); } else visible = v;
+    }).observe(orbit);
+    window.addEventListener("resize", function () { setVars(); paint(); });
+    setVars(); paint();
   }
 
   /* ---------- Câu chuyện dự án: ảnh toàn màn hình, cuộn dính ---------- */
