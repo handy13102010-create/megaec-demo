@@ -356,9 +356,6 @@ a:hover .arrow, button:hover .arrow { transform: translateX(4px); }
 /* ---------- Reveal ---------- */
 .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-}
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1380px) {
@@ -652,11 +649,6 @@ h1, h2 { font-weight: 500; letter-spacing: -.03em; }
 @keyframes markGlow { 50% { box-shadow: 0 0 30px rgba(255,90,90,.8); } }
 @media (max-width: 620px) { .season-card { max-width: calc(100vw - 96px); } .season-card p { display: none; } }
 
-.season-lights { position: absolute; z-index: 4; left: 0; right: 0; top: 72px; height: 40px; pointer-events: none; }
-.season-lights svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.season-lights i { position: absolute; width: 9px; height: 13px; margin-left: -4.5px; border-radius: 50% 50% 45% 45%; background: var(--c); box-shadow: 0 0 10px 2px var(--c); animation: bulb 1.6s ease-in-out infinite alternate; }
-.season-lights i::before { content: ""; position: absolute; left: 2px; top: -4px; width: 5px; height: 4px; background: #c9d2e0; border-radius: 1px; }
-@keyframes bulb { from { opacity: .35; box-shadow: 0 0 3px 0 var(--c); } to { opacity: 1; box-shadow: 0 0 14px 3px var(--c); } }
 
 .season-lanterns { position: absolute; z-index: 4; top: 72px; right: max(24px, (100% - var(--wrap)) / 2); display: flex; gap: 26px; pointer-events: none; }
 .lantern { position: relative; display: block; width: 54px; transform-origin: 50% -60px; animation: swing 3.6s ease-in-out infinite; }
@@ -669,4 +661,30 @@ h1, h2 { font-weight: 500; letter-spacing: -.03em; }
 .lantern::after { content: ""; position: absolute; left: 50%; top: 70px; width: 6px; height: 26px; margin-left: -3px; background: linear-gradient(#e8b030, rgba(232,176,48,0)); border-radius: 0 0 3px 3px; }
 @keyframes swing { 0%, 100% { transform: rotate(5deg); } 50% { transform: rotate(-5deg); } }
 @media (max-width: 720px) { .season-lanterns { gap: 14px; transform: scale(.75); transform-origin: top right; } }
-@media (prefers-reduced-motion: reduce) { .lantern, .season-lights i { animation: none; } }
+
+
+/* Noel: dây thông dưới menu, mũ trên logo, tuyết đọng, ánh ấm */
+.season-garland { position: absolute; left: 0; right: 0; top: 100%; height: 40px; pointer-events: none; z-index: 2; }
+.season-garland svg { position: absolute; inset: 0 0 auto; width: 100%; height: 34px; filter: drop-shadow(0 3px 4px rgba(0,0,0,.35)); }
+.season-garland i { position: absolute; width: 8px; height: 12px; margin-left: -4px; border-radius: 50% 50% 45% 45%; background: var(--c); animation: bulb 1.4s ease-in-out var(--d) infinite alternate; }
+.season-garland i::before { content: ""; position: absolute; left: 2px; top: -3px; width: 4px; height: 3px; background: #c9b27a; border-radius: 1px; }
+.season-garland .bow { position: absolute; top: -2px; width: 22px; height: 16px; margin-left: -11px; background: radial-gradient(circle at 50% 50%, #ffd76a 0 3px, transparent 3.5px), conic-gradient(from 90deg, #d81f26 0 25%, transparent 0 50%, #d81f26 0 75%, transparent 0); border-radius: 40%; filter: drop-shadow(0 2px 2px rgba(0,0,0,.4)); }
+@keyframes bulb { from { opacity: .45; box-shadow: 0 0 2px 0 var(--c); } to { opacity: 1; box-shadow: 0 0 12px 4px var(--c); } }
+.site-header.hide .season-garland { opacity: 0; }
+.brand .mark { position: relative; }
+.santa-hat { position: absolute; left: -12px; top: -19px; width: 40px; transform: rotate(-18deg); pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.3)); animation: hatWobble 4s ease-in-out infinite; transform-origin: 30% 80%; }
+.santa-hat svg { display: block; width: 100%; }
+@keyframes hatWobble { 0%, 100% { transform: rotate(-18deg); } 50% { transform: rotate(-10deg); } }
+.season-drift { position: absolute; left: 0; right: 0; bottom: -2px; height: clamp(46px, 7vw, 96px); z-index: 3; pointer-events: none; filter: drop-shadow(0 -6px 14px rgba(255,255,255,.25)); }
+.season-drift svg { width: 100%; height: 100%; display: block; }
+.season-warm { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(ellipse at 85% 0%, rgba(255,190,90,.22), transparent 45%), radial-gradient(ellipse at 10% 100%, rgba(216,31,38,.16), transparent 50%); mix-blend-mode: screen; animation: warmPulse 6s ease-in-out infinite; }
+@keyframes warmPulse { 50% { opacity: .65; } }
+.season-card-noel { background: linear-gradient(135deg, rgba(120,10,20,.92), rgba(60,8,18,.92)); border-color: rgba(255,215,106,.5); }
+.season-card-noel b { color: #ffe08a; }
+.season-card.mini { left: clamp(12px, 2.4vw, 30px); max-width: 70px; border-radius: 50%; padding: 10px; }
+.season-card.mini .season-mark { border-radius: 50%; }
+.season-card-noel .season-mark { font-size: 1.5rem; }
+@media (max-width: 920px) { .season-garland { display: none; } .santa-hat { left: -10px; top: -16px; width: 34px; } }
+@media (prefers-reduced-motion: reduce) { .season-garland i, .santa-hat, .season-warm { animation-duration: 3s; } }
+@media (min-width: 921px) { .season-card, .season-card.mini { left: auto; right: clamp(12px, 2.4vw, 30px); bottom: 96px; } }
+@media (max-width: 920px) { .season-garland { display: block; height: 26px; } .season-garland svg { height: 22px; } .season-garland i { width: 6px; height: 9px; margin-left: -3px; } .season-garland .bow { display: none; } }

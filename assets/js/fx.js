@@ -3,7 +3,8 @@
 (function () {
   "use strict";
   var M = window.MEGA || {}; var EN = !!M.EN;
-  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* Như web Chấn Hưng: máy tắt "hiệu ứng động" vẫn thấy chuyển động trang; chỉ bỏ hiệu ứng nghiêng theo chuột. */
+  var reduce = false, reduceHover = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   function $(s, r) { return (r || document).querySelector(s); }
   function $$(s, r) { return [].slice.call((r || document).querySelectorAll(s)); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
@@ -154,7 +155,7 @@
   });
 
   /* ---------- Thẻ dự án nghiêng nhẹ theo chuột ---------- */
-  if (!reduce && matchMedia("(hover: hover)").matches) {
+  if (!reduceHover && matchMedia("(hover: hover)").matches) {
     document.addEventListener("mousemove", function (e) {
       var c = e.target.closest && e.target.closest(".proj .ph");
       $$(".proj .ph.tilt").forEach(function (x) { if (x !== c) { x.classList.remove("tilt"); x.style.transform = ""; } });
