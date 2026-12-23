@@ -67,49 +67,71 @@
   var pbg = $(".page-hero img.bg");
   if (pbg && !reduce) scrollers.push(function () { var y = window.scrollY; if (y < innerHeight) pbg.style.transform = "translateY(" + y * .3 + "px) scale(1.08)"; });
 
-  /* ---------- Vòng dự án 3D (cuộn để xoay) ---------- */
+  /* ---------- Băng chuyền dự án 3D: tự chạy, bấm mũi tên, vuốt hoặc kéo (không giữ trang khi cuộn) ---------- */
   var orbit = $("[data-orbit]");
   if (orbit && M.P) {
     var list = M.P.filter(function (p) { return p.featured; }).slice(0, 8);
-    var ring = $(".orbit-ring", orbit), N = list.length, step = 360 / N;
+    var ring = $(".orbit-ring", orbit), N = list.length, DUR = 5000;
     ring.innerHTML = list.map(function (p, k) {
-      return '<button class="orbit-card" data-id="' + p.id + '" style="--i:' + k + '"><img src="' + M.img(p.images[0]) + '" alt="' + esc(p.title) + '" loading="lazy"><span>' + esc(p.location || "") + (p.year ? " · " + esc(p.year) : "") + "</span></button>";
+      return '<button class="orbit-card" data-k="' + k + '" aria-label="' + esc(p.title) + '"><img src="' + M.img(p.images[0]) + '" alt="" loading="lazy" draggable="false"><span>' + esc(p.location || "") + (p.year ? " · " + esc(p.year) : "") + "</span></button>";
     }).join("");
-    var cards = $$(".orbit-card", ring);
-    var dots = $(".orbit-dots", orbit);
+    var cards = $$(".orbit-card", ring), dots = $(".orbit-dots", orbit);
     dots.innerHTML = list.map(function (p, k) { return '<button aria-label="' + esc(p.title) + '" data-k="' + k + '">' + String(k + 1).padStart(2, "0") + "</button>"; }).join("");
+    orbit.style.setProperty("--dur", DUR / 1000 + "s");
     var tTitle = $(".orbit-title", orbit), tText = $(".orbit-text", orbit), tKick = $(".orbit-kicker", orbit), tNum = $(".orbit-num", orbit), tLink = $(".orbit-link", orbit);
-    var cur = -1;
-    function setCopy(k) {
-      if (k === cur) return; cur = k; var p = list[k];
-      var box = $(".orbit-copy-in", orbit); box.classList.remove("swap"); void box.offsetWidth; box.classList.add("swap");
-      tKick.textContent = (M.L.field[p.field] || "") + " / " + (M.L.type[p.type] || "");
-      tTitle.textContent = p.title; tText.textContent = p.overview; tNum.textContent = String(k + 1).padStart(2, "0") + " / " + String(N).padStart(2, "0");
-      tLink.dataset.id = p.id;
-      $$("button", dots).forEach(function (b, j) { b.classList.toggle("on", j === k); });
-    }
-    function spin() {
-      var r = orbit.getBoundingClientRect(), total = orbit.offsetHeight - innerHeight;
-      var pr = clamp(-r.top / Math.max(1, total), 0, 1);
-      var a = pr * (N - 1) * step;
-      var R = Math.min(560, Math.max(300, ring.offsetWidth * .62));
+    var cur = 0, timer = null, visible = false, hover = false;
+    function layout() {
+      var mobile = innerWidth < 920;
       cards.forEach(function (c, k) {
-        var ang = k * step - a, rad = ang * Math.PI / 180, front = (Math.cos(rad) + 1) / 2;
-        c.style.transform = "rotateY(" + ang + "deg) translateZ(" + R + "px)";
-        c.style.opacity = (.18 + front * .82).toFixed(3);
-        c.style.zIndex = Math.round(front * 100);
-        c.classList.toggle("front", front > .97);
+        var d = ((k - cur) % N + N) % N; if (d > N / 2) d -= N;
+        var ad = Math.abs(d), show = ad <= 2;
+        c.style.transform = "translateX(" + d * (mobile ? 46 : 58) + "%) translateZ(" + (-ad * 220) + "px) rotateY(" + (-Math.sign(d) * Math.min(ad, 2) * 28) + "deg)";
+        c.style.opacity = show ? (ad === 0 ? 1 : ad === 1 ? .55 : .2) : 0;
+        c.style.filter = ad ? "brightness(.6)" : "none";
+        c.style.zIndex = 10 - ad;
+        c.style.pointerEvents = show ? "auto" : "none";
+        c.classList.toggle("front", ad === 0);
+        c.tabIndex = ad === 0 ? 0 : -1;
       });
-      setCopy(clamp(Math.round(pr * (N - 1)), 0, N - 1));
+      var p = list[cur], box = $(".orbit-copy-in", orbit);
+      box.classList.remove("swap"); void box.offsetWidth; box.classList.add("swap");
+      tKick.textContent = (M.L.field[p.field] || "") + " / " + (M.L.type[p.type] || "");
+      tTitle.textContent = p.title; tText.textContent = p.overview;
+      tNum.textContent = String(cur + 1).padStart(2, "0") + " / " + String(N).padStart(2, "0");
+      $$("button", dots).forEach(function (b, j) { b.classList.remove("on"); void b.offsetWidth; b.classList.toggle("on", j === cur); });
     }
-    scrollers.push(spin); spin();
-    ring.addEventListener("click", function (e) { var c = e.target.closest(".orbit-card"); if (c) M.open(c.dataset.id); });
-    tLink.addEventListener("click", function () { M.open(tLink.dataset.id); });
-    dots.addEventListener("click", function (e) {
-      var b = e.target.closest("button"); if (!b) return;
-      var total = orbit.offsetHeight - innerHeight, top = orbit.getBoundingClientRect().top + scrollY;
-      scrollTo({ top: top + total * (+b.dataset.k / (N - 1)) + 2, behavior: "smooth" });
+    function go(k) { cur = ((k % N) + N) % N; layout(); restart(); }
+    function restart() {
+      clearTimeout(timer);
+      var run = visible && !hover && !reduce;
+      orbit.classList.toggle("paused", !run);
+      if (run) timer = setTimeout(function () { go(cur + 1); }, DUR);
+    }
+    ring.addEventListener("click", function (e) {
+      if (moved) return;
+      var c = e.target.closest(".orbit-card"); if (!c) return;
+      var k = +c.dataset.k; if (k === cur) M.open(list[k].id); else go(k);
     });
+    tLink.addEventListener("click", function () { M.open(list[cur].id); });
+    dots.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) go(+b.dataset.k); });
+    $(".orbit-prev", orbit).addEventListener("click", function () { go(cur - 1); });
+    $(".orbit-next", orbit).addEventListener("click", function () { go(cur + 1); });
+    orbit.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") go(cur - 1); if (e.key === "ArrowRight") go(cur + 1); });
+    var stage = $(".orbit-stage", orbit);
+    stage.addEventListener("mouseenter", function () { hover = true; restart(); });
+    stage.addEventListener("mouseleave", function () { hover = false; restart(); });
+    var x0 = null, moved = false;
+    stage.addEventListener("pointerdown", function (e) { x0 = e.clientX; moved = false; });
+    stage.addEventListener("pointermove", function (e) { if (x0 !== null && Math.abs(e.clientX - x0) > 12) moved = true; });
+    stage.addEventListener("pointerup", function (e) {
+      if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+      setTimeout(function () { moved = false; }, 0);
+    });
+    stage.addEventListener("pointercancel", function () { x0 = null; });
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; restart(); }, { threshold: .35 }).observe(orbit);
+    window.addEventListener("resize", layout);
+    layout();
   }
 
   /* ---------- Câu chuyện dự án: ảnh toàn màn hình, cuộn dính ---------- */
