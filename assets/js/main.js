@@ -37,7 +37,8 @@
   };
   var PAGES = ["gioi-thieu.html", "dich-vu.html", "du-an.html", "tin-tuc.html", "ho-so-nang-luc.html", "tuyen-dung.html", "lien-he.html"];
   var NAV = PAGES.map(function (p, k) { return [p, T.nav[k]]; });
-  var page = (location.pathname.split("/").pop() || "index.html");
+  var hdEl = document.querySelector("[data-header]");
+  var page = (hdEl && hdEl.dataset.active) || (location.pathname.split("/").pop() || "index.html");
   if (page.indexOf(".") === -1) page = "index.html";
   var other = (EN ? "../" : "en/") + page;
 
@@ -170,7 +171,7 @@
       '<div class="m-cols"><div><h4>' + T.overview + "</h4><p>" + esc(p.overview) + "</p>" + (p.result ? "<h4>" + T.result + "</h4><p>" + esc(p.result) + "</p>" : "") + "</div>" +
       "<div><h4>" + T.scope + "</h4><ul>" + p.scope.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") + "</ul></div></div>" +
       (p.images.length > 3 ? '<h4 style="margin-top:30px;font-size:.8rem;letter-spacing:.16em;color:var(--blue)">' + T.photos + '</h4><div class="m-gallery" style="grid-template-columns:repeat(3,1fr);padding:0">' + p.images.slice(3).map(function (s) { return '<img src="' + img(s) + '" alt="" loading="lazy" style="aspect-ratio:4/3">'; }).join("") + "</div>" : "") +
-      '<p style="margin-top:34px"><a class="btn btn-primary" href="lien-he.html">' + T.similar + ' <span class="arrow">→</span></a></p></div>';
+      '<p style="margin-top:34px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-primary" href="lien-he.html">' + T.similar + ' <span class="arrow">→</span></a>' + (p.old && !EN ? '<a class="btn btn-outline" href="du-an/' + p.old + '/">Trang dự án <span class="arrow">→</span></a>' : '') + '</p></div>';
     modal.setAttribute("aria-labelledby", "mTitle");
     lastFocus = document.activeElement;
     modal.classList.add("open"); document.body.style.overflow = "hidden";
@@ -192,7 +193,7 @@
     if (lb.classList.contains("open")) lb.classList.remove("open"); else if (modal.classList.contains("open")) closeModal();
   });
   document.addEventListener("click", function (e) {
-    var z = e.target.closest(".news img, .photo-wall img");
+    var z = e.target.closest(".news img, .photo-wall img, .od-img, .od-content .prose img");
     if (z) { lb.querySelector("img").src = z.currentSrc || z.src; lb.classList.add("open"); return; }
     var c = e.target.closest(".proj[data-id]"); if (c) openProject(c.dataset.id);
   });

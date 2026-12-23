@@ -688,3 +688,45 @@ h1, h2 { font-weight: 500; letter-spacing: -.03em; }
 @media (prefers-reduced-motion: reduce) { .season-garland i, .santa-hat, .season-warm { animation-duration: 3s; } }
 @media (min-width: 921px) { .season-card, .season-card.mini { left: auto; right: clamp(12px, 2.4vw, 30px); bottom: 96px; } }
 @media (max-width: 920px) { .season-garland { display: block; height: 26px; } .season-garland svg { height: 22px; } .season-garland i { width: 6px; height: 9px; margin-left: -3px; } .season-garland .bow { display: none; } }
+
+/* ---------- Trang chi tiết chuyển từ web cũ (/du-an/…, /tin-tuc-su-kien/…, /tuyen-dung/…) ---------- */
+.od { padding-top: 130px; }
+.od .crumbs { color: var(--muted); margin-bottom: 26px; }
+.od .crumbs a { color: var(--blue); }
+.od-row { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.od-row > div:first-child { position: sticky; top: 100px; }
+.od-img { width: 100%; height: auto; display: block; cursor: zoom-in; box-shadow: 0 30px 60px -30px rgba(7,21,48,.45); }
+.od h1 { font-size: clamp(1.7rem, 3vw, 2.6rem); line-height: 1.15; margin: 0 0 18px; }
+.od-info h2, .od-content h2 { font-family: var(--mono); font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin: 28px 0 12px; }
+.od-meta { font-family: var(--mono); font-size: .8rem; color: var(--muted); margin-bottom: 14px; }
+.od-meta strong { font-weight: 500; }
+.od-lead { font-size: 1.08rem; line-height: 1.65; color: var(--ink); border-left: 3px solid var(--blue); padding-left: 18px; }
+.od-table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+.od-table td { padding: 13px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.od-table td.l { width: 38%; font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; color: var(--muted); padding-right: 16px; }
+.od-content { max-width: 820px; margin: 56px auto 0; border-top: 1px solid var(--line); padding-top: 10px; }
+.od-content .prose p { margin: 0 0 1em; line-height: 1.75; }
+.od-content .prose img { max-width: 100%; height: auto; }
+.od-content .prose table { width: 100%; border-collapse: collapse; margin: 0 0 1.2em; }
+.od-content .prose td { border: 1px solid var(--line); padding: 10px 14px; vertical-align: top; }
+.od-content .prose td:first-child { width: 28%; font-weight: 600; background: #f5f7fb; }
+.od-content .prose ul { padding-left: 1.2em; margin: 0; }
+.od-back { max-width: 820px; margin: 44px auto 0; }
+@media (max-width: 920px) { .od { padding-top: 100px; } .od-row { grid-template-columns: 1fr; } .od-row > div:first-child { position: static; } .od-table td.l { width: 42%; } }
+.news .more { display: inline-flex; gap: 10px; font-weight: 600; font-size: .92rem; color: var(--blue); margin-top: 4px; }
+.news .more:hover .arrow { transform: translateX(4px); }
+.news .more .arrow { transition: transform .25s; }
+/* Giới thiệu: nội dung nguyên văn web cũ */
+.ticks { list-style: none; padding: 0; margin: 0 0 22px; }
+.ticks li { position: relative; padding: 10px 0 10px 28px; border-bottom: 1px solid var(--line); font-weight: 500; }
+.ticks li::before { content: ""; position: absolute; left: 0; top: 19px; width: 14px; height: 2px; background: var(--blue); }
+.leader .leader-photo img { aspect-ratio: 4/5; object-fit: cover; object-position: top; max-height: 560px; width: 100%; }
+.leader h2 { margin-bottom: 8px; }
+.slogan { margin: 30px 0 0; padding: 22px 0 0; border-top: 1px solid var(--line); font-family: var(--display); font-size: clamp(1.3rem, 2.2vw, 1.8rem); line-height: 1.3; color: var(--blue); }
+.philo { display: grid; grid-template-columns: 360px 1fr; gap: 40px; align-items: center; margin-top: 56px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,.25); }
+.philo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.philo p { font-family: var(--display); font-size: clamp(1.15rem, 1.8vw, 1.5rem); line-height: 1.4; margin: 8px 0 22px; color: #fff; }
+.dark .card p + p { margin-top: .6em; }
+@media (max-width: 920px) { .philo { grid-template-columns: 1fr; } }
+.film-note { position: absolute; z-index: 3; left: max(32px, (100% - var(--wrap)) / 2); bottom: 22px; max-width: 520px; margin: 0; font-size: .72rem; line-height: 1.5; color: rgba(255,255,255,.62); }
+@media (max-width: 920px) { .film-note { left: 18px; right: 18px; bottom: 12px; font-size: .64rem; } }

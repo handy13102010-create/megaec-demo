@@ -1,4 +1,4 @@
-/* MEGA EC – Phim dựng TBA 220kV Vĩnh Lộc (Bà Quẹo): từ bãi đất trống đến đóng điện.
+/* MEGA EC – Phim dựng TBA 220kV Vĩnh Lộc (Bà Quẹo): từ bãi đất trống đến trạm hoàn thiện (mô phỏng). Phạm vi MEGA EC theo hồ sơ: cung cấp VTTB; tiếp địa, chống sét, chiếu sáng, điều hòa thông gió, PCCC, camera.
    Vẽ bằng canvas, lặp 33 giây. Không cần thư viện.
    Trang dùng: <canvas data-build-film data-photo="assets/img/vinh-loc-1.webp"></canvas>
    Hàm MegaBuildFilm.create(canvas, {lang, photo, fixed}) trả về {render(t), start(), stop()}. */
@@ -11,14 +11,14 @@
       tag: "TBA 220kV VĨNH LỘC · BÀ QUẸO", banner: "MEGA EC · ENGINEERING · CONSTRUCTION", banner2: "CÔNG TRƯỜNG TBA 220kV VĨNH LỘC",
       sign: "NHÀ GIS 220/110kV", progress: "Tiến độ",
       stages: ["Hiện trạng: bãi đất trống (ảnh thực tế)", "Khảo sát, định vị mặt bằng", "Đào móng, đổ bê tông móng",
-        "Dựng cột và xà thép 220kV", "Lắp máy biến áp 220kV", "Xây nhà GIS, lắp thiết bị GIS", "Kéo dây, đấu nối thiết bị", "Đóng điện thành công", "Hoàn thành TBA 220kV Vĩnh Lộc"],
+        "Thi công hệ thống tiếp địa, chống sét", "Trạm hình thành: máy biến áp, nhà GIS", "Chiếu sáng, điều hòa thông gió, PCCC", "Lắp camera, hoàn thiện hệ thống phụ trợ", "Giai đoạn 1 hoàn thành: 2025", "TBA 220kV Vĩnh Lộc · giai đoạn 2: 2026"],
       kc: "Lễ khởi công 02/04/2024 · ảnh thực tế", ec: "Ép cọc móng tại công trường · ảnh thực tế", crew: "Đội thi công MEGA EC"
     },
     en: {
       tag: "220kV VINH LOC SUBSTATION · HCMC", banner: "MEGA EC · ENGINEERING · CONSTRUCTION", banner2: "220kV VINH LOC SUBSTATION SITE",
       sign: "220/110kV GIS BUILDING", progress: "Progress",
       stages: ["Today: an empty gravel lot (real photo)", "Survey and setting-out", "Excavation and concrete footings",
-        "Erecting the 220kV steel gantries", "Setting the 220kV transformer", "GIS building and GIS switchgear", "Stringing and connecting equipment", "Energised", "220kV Vinh Loc substation completed"],
+        "Earthing and lightning protection", "The substation takes shape: transformer, GIS building", "Lighting, HVAC and fire protection", "CCTV and auxiliary systems completed", "Phase 1 completed: 2025", "220kV Vinh Loc substation · phase 2: 2026"],
       kc: "Groundbreaking, 2 April 2024 · real photo", ec: "Pile driving on site · real photo", crew: "MEGA EC site crew"
     }
   };
@@ -446,21 +446,15 @@
     var crew = CREW.map(function (K) { return crewAt(K, t); }).filter(Boolean).sort(function (a, b) { return a.y - b.y; });
     crew.forEach(function (w) { worker(c, w.x, w.y, lp(.92, 1.08, seg(w.y, 900, 1010)) + .42 * seg(w.y, 1010, 1052), w.ph, w.mode, w.face); });
 
-    // energised (daylight)
+    // hoàn thiện: đèn chiếu sáng nhà trạm (hạng mục chiếu sáng của MEGA EC)
     var glow = function (x, y, r, col, a) { var gg = c.createRadialGradient(x, y, 0, x, y, r); gg.addColorStop(0, rgb(col, a)); gg.addColorStop(1, rgb(col, 0)); c.fillStyle = gg; c.fillRect(x - r, y - r, r * 2, r * 2); };
     var e = seg(t, 25.3, 25.9);
     if (e > 0) {
-      c.strokeStyle = "rgba(60,170,255," + .6 * e + ")"; c.lineWidth = 2.6;
-      WIRES.concat(DROPS).forEach(function (w) { wire(c, w, 1); });
-      WIRES.forEach(function (w, m) {
-        var u = ((t - 25.3) * .55 + m * .17) % 1, pp = wirePts(w[0], w[1], w[2], w[3], w[4], u);
-        glow(pp[0], pp[1], 10, [90, 200, 255], .9 * e);
-      });
-      glow(1300, 790, 200, [90, 190, 255], .16 * e);
+      glow(1300, 790, 200, [255, 214, 140], .1 * e);
       c.fillStyle = "#18d36b"; c.beginPath(); c.arc(1372, FY - 120, 4, 0, 7); c.fill();
       c.fillStyle = rgb([255, 214, 120], .7 * e); for (i = 0; i < 4; i++) c.fillRect(1790 + (i % 2) * 48, FY - 14 - (i > 1 ? 100 : 160), 36, 26);
     }
-    var fl = seg(t, 25.2, 25.35) * (1 - seg(t, 25.35, 26.1)); if (fl > 0) { c.fillStyle = "rgba(220,240,255," + .45 * fl + ")"; c.fillRect(0, 0, W, H); }
+    var fl = 0; if (fl > 0) { c.fillStyle = "rgba(220,240,255," + .45 * fl + ")"; c.fillRect(0, 0, W, H); }
     c.restore();
     // opening: the real site photo
     var pa = 1 - seg(t, 2.4, 3.4);

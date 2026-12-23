@@ -6,7 +6,7 @@
    ========================================================= */
 window.MEGA_PROJECTS = [
   {
-    id: "tba-110kv-hoa-xa",
+    id: "tba-110kv-hoa-xa", old: "du-an-cai-tao-tram-bien-ap-110kv-hoa-xa",
     title: "Cải tạo Trạm biến áp 110kV Hỏa Xa",
     location: "TP. Hồ Chí Minh", client: "Tổng công ty Điện lực TP.HCM (EVNHCMC)", year: "2025",
     field: "dien", type: "thi-cong", featured: true,
@@ -16,7 +16,7 @@ window.MEGA_PROJECTS = [
     result: "Đóng điện, nghiệm thu ngày 30/04/2025, đúng dịp kỷ niệm 50 năm Thống nhất đất nước. MEGA EC nhận bằng khen của Liên đoàn Lao động TP.HCM tại lễ gắn biển công trình."
   },
   {
-    id: "tba-220kv-vinh-loc",
+    id: "tba-220kv-vinh-loc", old: "du-an-tram-bien-ap-220kv-vinh-loc-ba-queo",
     title: "Trạm biến áp 220kV Vĩnh Lộc (Bà Quẹo)",
     location: "TP. Hồ Chí Minh", client: "Tổng công ty Điện lực TP.HCM (EVNHCMC)", year: "2025 – 2026",
     field: "dien", type: "thi-cong", featured: true,
@@ -26,7 +26,7 @@ window.MEGA_PROJECTS = [
     result: "Hoàn thành giai đoạn 1 năm 2025, giai đoạn 2 năm 2026."
   },
   {
-    id: "tba-110kv-con-dao",
+    id: "tba-110kv-con-dao", old: "du-an-thi-cong-xay-dung-lap-dat-thiet-bi-tba-110kv22kv-phia-con-dao-va-ngan-lo-110kv-tai-tba-220kv-vinh-chau",
     title: "TBA 110/22kV phía Côn Đảo và ngăn lộ 110kV tại TBA 220kV Vĩnh Châu",
     location: "Côn Đảo – Vĩnh Châu", client: "Ban Quản lý dự án Điện 3 (EVNPMB3)", year: "2025",
     field: "dien", type: "thi-cong", featured: true,
@@ -36,7 +36,7 @@ window.MEGA_PROJECTS = [
     result: "Hoàn thành năm 2025."
   },
   {
-    id: "tba-110kv-tan-phu-trung",
+    id: "tba-110kv-tan-phu-trung", old: "du-an-lap-may-bien-ap-thu-2-tba-110kv-tan-phu-trung",
     title: "Lắp máy biến áp thứ 2 – TBA 110kV Tân Phú Trung",
     location: "TP. Hồ Chí Minh", client: "Tổng công ty Điện lực TP.HCM (EVNHCMC)", year: "2025",
     field: "dien", type: "thi-cong", featured: true,
@@ -46,27 +46,27 @@ window.MEGA_PROJECTS = [
     result: ""
   },
   {
-    id: "xuat-tuyen-110kv-duong-kinh",
+    id: "xuat-tuyen-110kv-duong-kinh", old: "du-an-xuat-tuyen-110kv-sau-tba-220kv-duong-kinh",
     title: "Xuất tuyến 110kV sau TBA 220kV Dương Kinh",
-    location: "Hải Phòng", client: "", year: "",
+    location: "Hải Phòng", client: "Tổng công ty Điện lực TP.HCM (EVNHCMC)", year: "2027",
     field: "dien", type: "thi-cong", featured: true,
     images: ["old-duong-kinh", "duong-kinh-1"],
-    overview: "Thi công các xuất tuyến 110kV sau trạm biến áp 220kV Dương Kinh, tăng cường liên kết lưới điện khu vực Hải Phòng.",
-    scope: ["Xây dựng đường dây 110kV xuất tuyến 3, đoạn từ G3.8 đến cuối tuyến", "Thi công móng, cột", "Đấu nối, nghiệm thu"],
+    overview: "Xây dựng ĐZ110kV Xuất tuyến 3 (đoạn từ G3.8 đến cuối tuyến) sau TBA 220kV Dương Kinh, thành phố Hải Phòng.",
+    scope: ["Xây dựng ĐZ110kV Xuất tuyến 3 (Đoạn từ G3.8 đến cuối tuyến)"],
     result: ""
   },
   {
-    id: "tba-110kv-cho-lon",
+    id: "tba-110kv-cho-lon", old: "du-an-cai-tao-tba-110kv-cho-lon",
     title: "Cải tạo Trạm biến áp 110kV Chợ Lớn",
     location: "TP. Hồ Chí Minh", client: "Tổng công ty Điện lực TP.HCM (EVNHCMC)", year: "2025",
     field: "dien", type: "thi-cong", featured: true,
     images: ["old-cho-lon"],
     overview: "Cải tạo, nâng cấp trạm biến áp 110kV Chợ Lớn, nâng cao độ tin cậy cung cấp điện.",
-    scope: ["Thi công lắp đặt tủ trung thế GIS 24kV", "Tháo dỡ, thay thế thiết bị cũ", "Thí nghiệm, nghiệm thu"],
+    scope: ["Thi công lắp đặt tủ trung thế GIS 24kV"],
     result: ""
   },
   {
-    id: "scada-tba-220kv-cong-nghe-cao",
+    id: "scada-tba-220kv-cong-nghe-cao", old: "du-an-cai-tao-he-thong-scada-va-dieu-khien-bao-ve-tba-220kv-cong-nghe-cao",
     title: "Cải tạo hệ thống SCADA và điều khiển bảo vệ TBA 220kV Công Nghệ Cao",
     location: "TP. Hồ Chí Minh", client: "Công ty Lưới điện Cao thế TP.HCM", year: "2025",
     field: "dien", type: "thi-cong", featured: true,
@@ -76,7 +76,7 @@ window.MEGA_PROJECTS = [
     result: ""
   },
   {
-    id: "gis-110kv-tan-binh-2",
+    id: "gis-110kv-tan-binh-2", old: "sua-chua-bao-duong-thiet-bi-gis-110kv-tram-110kv-tan-binh-2",
     title: "Sửa chữa, bảo dưỡng thiết bị GIS 110kV – trạm 110kV Tân Bình 2",
     location: "TP. Hồ Chí Minh", client: "Công ty Lưới điện Cao thế TP.HCM", year: "2025 – 2026",
     field: "dien", type: "bao-tri", featured: false,
@@ -86,7 +86,7 @@ window.MEGA_PROJECTS = [
     result: ""
   },
   {
-    id: "gis-110kv-tan-son-nhat",
+    id: "gis-110kv-tan-son-nhat", old: "sua-chua-bao-duong-thiet-bi-gis-110kv-tram-110kv-tan-son-nhat",
     title: "Sửa chữa, bảo dưỡng thiết bị GIS 110kV – trạm 110kV Tân Sơn Nhất",
     location: "TP. Hồ Chí Minh", client: "Công ty Lưới điện Cao thế TP.HCM", year: "2025 – 2026",
     field: "dien", type: "bao-tri", featured: false,
@@ -96,7 +96,7 @@ window.MEGA_PROJECTS = [
     result: ""
   },
   {
-    id: "gis-110kv-binh-phu",
+    id: "gis-110kv-binh-phu", old: "sua-chua-bao-duong-thiet-bi-gis-110kv-tram-110kv-binh-phu",
     title: "Sửa chữa, bảo dưỡng thiết bị GIS 110kV – trạm 110kV Bình Phú",
     location: "TP. Hồ Chí Minh", client: "Công ty Lưới điện Cao thế TP.HCM", year: "2025 – 2026",
     field: "dien", type: "bao-tri", featured: false,
@@ -242,14 +242,14 @@ window.MEGA_LABELS.en = {
     scope: ["Foundation works and transformer installation", "Bay equipment installation", "Connection, testing and commissioning"]
   },
   "xuat-tuyen-110kv-duong-kinh": {
-    title: "110kV Outgoing Lines from Duong Kinh 220kV Substation", location: "Hai Phong",
-    overview: "Construction of 110kV outgoing lines from the Duong Kinh 220kV substation, strengthening the Hai Phong grid.",
-    scope: ["110kV outgoing line 3, from tower G3.8 to the end of the line", "Foundation and tower works", "Connection and commissioning"]
+    title: "110kV Outgoing Lines from Duong Kinh 220kV Substation", location: "Hai Phong", client: "Ho Chi Minh City Power Corporation (EVNHCMC)",
+    overview: "Construction of 110kV outgoing line 3 (from tower G3.8 to the end of the line) from the Duong Kinh 220kV substation, Hai Phong.",
+    scope: ["Construction of 110kV outgoing line 3 (from tower G3.8 to the end of the line)"]
   },
   "tba-110kv-cho-lon": {
     title: "Renovation of Cho Lon 110kV Substation", location: "Ho Chi Minh City", client: "Ho Chi Minh City Power Corporation (EVNHCMC)", 
     overview: "Renovation and upgrade of the Cho Lon 110kV substation to improve supply reliability.",
-    scope: ["Installation of 24kV GIS switchgear", "Removal and replacement of old equipment", "Testing and commissioning"]
+    scope: ["Installation of 24kV GIS medium-voltage switchgear"]
   },
   "scada-tba-220kv-cong-nghe-cao": {
     title: "SCADA, Control and Protection Upgrade – Cong Nghe Cao 220kV Substation", location: "Ho Chi Minh City", client: "Ho Chi Minh City High Voltage Grid Company", 
